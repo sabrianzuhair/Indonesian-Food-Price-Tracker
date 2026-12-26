@@ -281,7 +281,9 @@ FROM flagged f LEFT JOIN events e USING (date, province_id);
 - [ ] **Step 5:** Tulis `docs/kualitas-data.md`: tanggal awal per komoditas, celah terbesar, provinsi tanpa data, dan daftar `perlu_dicek`.
 - [ ] **Step 6:** Commit `docs: catat kualitas data`.
 
-### Task 7: Jadwal harian
+### Task 7: Jadwal harian (opsional)
+
+> Keputusan 26 Desember 2026: skrip disediakan, tetapi jadwal tidak dipasang. Langkah 3–5 dilewati.
 
 **Files:** Create `scripts/run_daily.ps1`, `scripts/install_task.ps1`
 

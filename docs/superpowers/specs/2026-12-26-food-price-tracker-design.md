@@ -13,7 +13,7 @@ Project ini untuk portofolio interview data analyst. Yang ingin ditunjukkan: ana
 
 **Berhasil jika:**
 
-- Data harian masuk ke MySQL tanpa langkah manual selama laptop menyala.
+- Data terbaru masuk ke MySQL dengan satu perintah: `python -m pangan daily`. Jadwal otomatis tersedia sebagai skrip opsional.
 - Dashboard bisa menjawab: "Komoditas apa yang melonjak, di provinsi mana, dan sejak kapan?"
 - Anda bisa menjelaskan setiap aturan dan angkanya saat interview.
 - Perekrut memahami hasilnya dari README tanpa memasang apa pun.
@@ -79,7 +79,7 @@ Power BI Desktop (klik Refresh)
 
 **Data harian**
 
-- Task Scheduler menjalankan Python Senin–Jumat pukul 16.00 WIB. Jika laptop mati saat itu, tugas berjalan begitu laptop menyala. **[usulan]**
+- Dijalankan manual saat data terbaru diperlukan. `scripts/install_task.ps1` dapat memasang jadwal Senin–Jumat pukul 16.00 WIB, tetapi sengaja tidak dipasang di laptop ini.
 - Setiap kali jalan, 14 hari terakhir ditarik ulang. Jika data terakhir lebih lama dari itu, penarikan dimulai dari tanggal terakhir yang tersimpan.
 - Menjalankan proses dua kali tidak menggandakan data. Harga yang direvisi BI akan diperbarui; harga lama tidak dihapus bila jawaban barunya kosong.
 
