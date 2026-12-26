@@ -44,7 +44,7 @@ Sebuah harga ditandai melonjak jika kenaikannya dibanding 5 laporan sebelumnya m
 
 Dengan begitu, batasnya menyesuaikan gejolak normal tiap komoditas. Pada 2025, kenaikan 10% tidak pernah terjadi pada Beras Medium I, tetapi aturan ini menangkap 6 kejadian.
 
-Harga yang melompat atau anjlok 2 kali lipat lalu langsung kembali ditandai `perlu_dicek`, karena kemungkinan salah catat. Harga ini tidak dihitung sebagai lonjakan. Perhitungannya ada di [sql/spikes.sql](sql/spikes.sql).
+Harga yang melompat atau anjlok 2 kali lipat lalu kembali dalam satu atau dua laporan ditandai `perlu_dicek`, karena kemungkinan salah catat. Harga ini tidak dihitung sebagai lonjakan dan tidak ikut rata-rata nasional. Perhitungannya ada di [sql/spikes.sql](sql/spikes.sql).
 
 ### Seberapa tepat?
 
@@ -52,7 +52,7 @@ Sepuluh lonjakan terbesar sejak 2024 dicocokkan dengan berita: **6 cocok, 4 tida
 
 ## Menjalankan sendiri
 
-Perlu Windows, Python 3.10+, MySQL 8, serta Power BI Desktop dan [MySQL ODBC Driver](https://dev.mysql.com/downloads/connector/odbc/) untuk dashboard.
+Perlu Windows, Python 3.10+, MySQL 8, serta Power BI Desktop dan [MySQL ODBC Driver 9.6](https://dev.mysql.com/downloads/connector/odbc/) (64-bit) untuk dashboard.
 
 ```powershell
 git clone https://github.com/sabrianzuhair/Indonesian-Food-Price-Tracker.git
@@ -70,7 +70,9 @@ Copy-Item .env.example .env   # lalu isi sesuai MySQL Anda
 | `.venv\Scripts\python -m pangan spikes` | Menghitung ulang semua lonjakan |
 | `.venv\Scripts\python -m pytest` | Menjalankan tes; MySQL harus menyala |
 
-Untuk dashboard, ikuti [powerbi/panduan.md](powerbi/panduan.md). Jadwal harian lewat Windows Task Scheduler tersedia sebagai opsi di `scripts/`, tetapi pemasangannya belum diuji.
+**Dashboard:** setelah data terisi, buka `powerbi/pangan.pbit` di Power BI Desktop. Laporan dua halaman ini langsung memuat data dari MySQL Anda. Cara login, versi driver lain, dan kendala umum ada di [powerbi/panduan.md](powerbi/panduan.md).
+
+Jadwal harian lewat Windows Task Scheduler tersedia sebagai opsi di `scripts/`, tetapi pemasangannya belum diuji.
 
 ## Isi repo
 
@@ -78,7 +80,7 @@ Untuk dashboard, ikuti [powerbi/panduan.md](powerbi/panduan.md). Jadwal harian l
 |---|---|
 | `pangan/` | Kode Python: ambil, periksa, simpan |
 | `sql/` | Struktur tabel, perhitungan lonjakan, dan view |
-| `powerbi/` | Model data, peta, dan panduan dashboard |
+| `powerbi/` | Dashboard siap pakai (`pangan.pbit`), model data, peta, dan panduan |
 | `data/sample/` | Contoh hasil: cabai rawit merah, November 2025 |
 | `tests/` | Tes otomatis |
 | `docs/` | Kualitas data, validasi, dan rancangan |

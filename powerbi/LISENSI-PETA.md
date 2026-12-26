@@ -4,4 +4,6 @@
 
 Lisensi: [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/). File turunan ini tetap memakai lisensi yang sama.
 
+Peta yang sama juga tertanam di `pangan.pbit` dan terlihat di `docs/images/ringkasan.png`. Sumber dan lisensinya berlaku juga untuk kedua file itu.
+
 Perubahan: nama provinsi diganti agar sama dengan nama di PIHPS, bentuknya disederhanakan, dan formatnya diubah ke TopoJSON. Peta berisi 34 provinsi, sebelum pemekaran Papua tahun 2022.

@@ -1,24 +1,40 @@
 # Panduan Dashboard Power BI
 
-Tabel, relasi, dan rumus sudah disiapkan di `model.tmdl`. Anda cukup menempelnya, lalu menyusun visualnya. Nama menu bisa sedikit berbeda tergantung versi dan bahasa Power BI.
+Nama menu bisa sedikit berbeda tergantung versi dan bahasa Power BI.
 
-**Sebelum mulai:** nyalakan MySQL di Laragon.
+**Sebelum mulai**
+- Nyalakan MySQL, misalnya lewat Laragon, dan pastikan datanya sudah terisi (`python -m pangan backfill`).
+- Pasang **MySQL ODBC 9.6 Unicode Driver** 64-bit.
 
-## 1. Memuat data
+## Cara cepat: membuka dashboard yang sudah jadi
+
+1. Buka `pangan.pbit` di Power BI Desktop. Pemuatan data langsung dimulai.
+2. Jika diminta login ODBC, pilih **Default or Custom**, isi kotak *connection string properties* dengan `Uid=root`, lalu **Connect**. Jika MySQL Anda memakai password, pilih tab **Database** dan isi di sana.
+3. Jika muncul persetujuan *Native Database Query*, klik **Run**. Isinya hanya perintah `SELECT`.
+4. Tunggu beberapa menit, karena ada 1,66 juta baris, lalu simpan sebagai `pangan.pbix`. File ini tidak ikut terunggah ke GitHub.
+
+**Jika driver, port, atau nama database Anda berbeda:** batalkan pemuatan, buka **Transform data → Advanced Editor**, lalu ubah bagian ini di keenam tabel:
+
+```
+Driver={MySQL ODBC 9.6 Unicode Driver};Server=127.0.0.1;Port=3306;Database=pangan;
+```
+
+Nama driver yang terpasang bisa dilihat di **ODBC Data Sources (64-bit) → Drivers**.
+
+**Jika muncul error**
+- **Can't connect to MySQL server (10061):** MySQL mati. Nyalakan, lalu Refresh lagi.
+- **Data source name not found:** nama driver di atas tidak sama dengan yang terpasang.
+- **A cyclic reference was encountered:** di **Options → Current file → Data Load**, pilih **One (disable parallel loading)**, lalu Refresh lagi. Jika belum berhasil, buka **Transform data**, klik tiap tabel, setujui query-nya, lalu **Close & Apply**.
+
+Bagian 1–3 di bawah hanya diperlukan jika Anda ingin menyusun dashboard dari awal.
+
+## 1. Memuat data dari awal
 
 1. Buka Power BI Desktop dan buat laporan kosong (*Blank report*).
 2. Buka **File → Options and settings → Options → Current file → Data Load**, lalu matikan **Auto date/time**.
 3. Klik ikon **TMDL view** di sisi kiri.
 4. Buka `model.tmdl` dengan Notepad, salin **seluruh** isinya, tempel ke editor, lalu klik **Apply**.
-5. Klik **Refresh** di tab Home.
-6. Jika diminta login ODBC, pilih **Default or Custom**, isi kotak *connection string properties* dengan `Uid=root`, lalu **Connect**. Jika MySQL Anda memakai password, pilih tab **Database** dan isi di sana.
-7. Jika muncul persetujuan *Native Database Query*, klik **Run**. Isinya hanya perintah `SELECT`.
-
-Jika muncul error:
-- **Can't connect to MySQL server (10061):** MySQL mati. Nyalakan di Laragon, lalu Refresh lagi.
-- **A cyclic reference was encountered:** di **Options → Current file → Data Load**, pilih **One (disable parallel loading)**, lalu Refresh lagi. Jika belum berhasil, buka **Transform data**, klik tiap tabel, setujui query-nya, lalu **Close & Apply**.
-
-Pemuatan pertama membaca 1,66 juta baris, jadi butuh beberapa menit. Simpan sebagai `powerbi/pangan.pbix`. File ini tidak ikut terunggah ke GitHub.
+5. Klik **Refresh** di tab Home, lalu ikuti langkah login di atas.
 
 ## 2. Halaman "Ringkasan"
 
@@ -83,4 +99,4 @@ Di halaman Pola Musiman dengan `Tahun` = 2025, totalnya **665** kejadian; terban
 1. **File → Export → Power BI template**, simpan sebagai `powerbi/pangan.pbit`. Template menyimpan tampilan dan rumus tanpa data.
 2. Simpan screenshot kedua halaman ke `docs/images/ringkasan.png` dan `docs/images/pola-musiman.png`.
    Tanggal akhir **3 Desember 2025** bagus untuk screenshot: 24 dari 31 provinsi melonjak bersamaan.
-3. Cantumkan di bagian bawah kedua halaman: *Sumber: PIHPS Nasional, Bank Indonesia. Peta © kontributor OpenStreetMap (ODbL).*
+3. Pastikan sumber data tertulis di bagian bawah kedua halaman, dan sumber peta di halaman Ringkasan: *Sumber: PIHPS Nasional, Bank Indonesia. Peta © kontributor OpenStreetMap (ODbL), melalui geoBoundaries.*

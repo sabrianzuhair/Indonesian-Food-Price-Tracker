@@ -118,11 +118,15 @@ createOrReplace
 				```
 			formatString: dd mmm yyyy
 
-		/// Rata-rata harga antarprovinsi pada tanggal terakhir.
+		/// Rata-rata harga antarprovinsi pada tanggal terakhir, tanpa harga yang kemungkinan salah catat.
 		measure 'Harga Rata-rata' = ```
 				VAR tanggal = [Tanggal Terakhir]
 				RETURN
-				    CALCULATE ( AVERAGE ( Harga[Harga] ), Kalender[Tanggal] = tanggal )
+				    CALCULATE (
+				        AVERAGE ( Harga[Harga] ),
+				        Kalender[Tanggal] = tanggal,
+				        Harga[Salah Catat] = 0
+				    )
 				```
 			formatString: \R\p#,0
 
@@ -252,13 +256,19 @@ createOrReplace
 			summarizeBy: none
 			sourceColumn: Awal Kejadian
 
+		/// 1 bila harganya melompat atau anjlok 2 kali lipat lalu langsung kembali.
+		column 'Salah Catat'
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: Salah Catat
+
 		partition Harga = m
 			mode: import
 			source =
 					let
-						Sumber = Odbc.Query("Driver={MySQL ODBC 9.6 Unicode Driver};Server=127.0.0.1;Port=3306;Database=pangan;", "SELECT date, commodity_id, province_id, price, change_pct, status, is_event_start FROM v_price_detail"),
-						Nama = Table.RenameColumns(Sumber, {{"date", "Tanggal"}, {"price", "Harga"}, {"change_pct", "Perubahan"}, {"status", "Status"}, {"is_event_start", "Awal Kejadian"}}),
-						Tipe = Table.TransformColumnTypes(Nama, {{"Tanggal", type date}, {"commodity_id", Int64.Type}, {"province_id", Int64.Type}, {"Harga", Int64.Type}, {"Perubahan", type number}, {"Status", type text}, {"Awal Kejadian", Int64.Type}})
+						Sumber = Odbc.Query("Driver={MySQL ODBC 9.6 Unicode Driver};Server=127.0.0.1;Port=3306;Database=pangan;", "SELECT date, commodity_id, province_id, price, change_pct, status, is_event_start, is_suspect FROM v_price_detail"),
+						Nama = Table.RenameColumns(Sumber, {{"date", "Tanggal"}, {"price", "Harga"}, {"change_pct", "Perubahan"}, {"status", "Status"}, {"is_event_start", "Awal Kejadian"}, {"is_suspect", "Salah Catat"}}),
+						Tipe = Table.TransformColumnTypes(Nama, {{"Tanggal", type date}, {"commodity_id", Int64.Type}, {"province_id", Int64.Type}, {"Harga", Int64.Type}, {"Perubahan", type number}, {"Status", type text}, {"Awal Kejadian", Int64.Type}, {"Salah Catat", Int64.Type}})
 					in
 						Tipe
 
