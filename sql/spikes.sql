@@ -6,32 +6,53 @@
 --                      menaikkan batasnya sendiri.
 -- Lonjakan           : naik minimal 5% DAN melewati gejolak normal.
 -- Satu kejadian      : lonjakan yang berjarak maksimal 10 hari.
+-- Perlu dicek        : harga minimal 2 kali atau maksimal separuh dari laporan sebelum DAN
+--                      sesudahnya, ciri salah catat. Untuk laporan terbaru, yang belum
+--                      punya laporan sesudahnya, cukup dibanding laporan sebelumnya.
+--                      Harga seperti ini tidak ikut membentuk gejolak normal.
 
 DELETE FROM fact_spike WHERE commodity_id = %(commodity_id)s;
 
 INSERT INTO fact_spike (date, province_id, commodity_id, change_pct, normal_limit, status, event_no)
-WITH lagged AS (
+WITH neighbours AS (
   SELECT date, province_id, commodity_id, price,
-         LAG(price, 5) OVER w AS price_before,
-         LAG(date, 5) OVER w AS date_before
+         price / CAST(LAG(price) OVER w AS DOUBLE) AS vs_previous,
+         price / CAST(LEAD(price) OVER w AS DOUBLE) AS vs_next
   FROM fact_price
   WHERE commodity_id = %(commodity_id)s
   WINDOW w AS (PARTITION BY province_id ORDER BY date)
+), checked AS (
+  SELECT n.*,
+         COALESCE(
+           LEAST(COALESCE(vs_previous, vs_next), COALESCE(vs_next, vs_previous)) >= 2
+           OR GREATEST(COALESCE(vs_previous, vs_next), COALESCE(vs_next, vs_previous)) <= 0.5,
+           0
+         ) AS is_suspect
+  FROM neighbours n
+), lagged AS (
+  SELECT date, province_id, commodity_id, price, is_suspect,
+         LAG(is_suspect, 5) OVER w AS suspect_before,
+         LAG(price, 5) OVER w AS price_before,
+         LAG(date, 5) OVER w AS date_before
+  FROM checked
+  WINDOW w AS (PARTITION BY province_id ORDER BY date)
 ), changes AS (
   SELECT date, province_id, commodity_id,
+         is_suspect OR suspect_before AS is_suspect,
          price / CAST(price_before AS DOUBLE) - 1 AS chg
   FROM lagged
   WHERE price_before IS NOT NULL AND DATEDIFF(date, date_before) <= 10
 ), scored AS (
   SELECT c.*,
-         COUNT(*) OVER b AS n,
-         AVG(chg) OVER b + 2 * STDDEV_POP(chg) OVER b AS normal_limit
+         COUNT(IF(is_suspect, NULL, chg)) OVER b AS n,
+         AVG(IF(is_suspect, NULL, chg)) OVER b
+           + 2 * STDDEV_POP(IF(is_suspect, NULL, chg)) OVER b AS normal_limit
   FROM changes c
   WINDOW b AS (PARTITION BY province_id ORDER BY date ROWS BETWEEN 65 PRECEDING AND 6 PRECEDING)
 ), flagged AS (
   SELECT s.*,
          CASE
-           WHEN chg >= 2 THEN 'perlu_dicek'
+           WHEN is_suspect THEN 'perlu_dicek'
            WHEN n < 40 THEN 'belum_bisa_dinilai'
            WHEN chg >= 0.05 AND chg >= normal_limit THEN 'lonjakan'
            ELSE 'normal'

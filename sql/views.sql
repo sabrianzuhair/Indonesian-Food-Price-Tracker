@@ -1,5 +1,6 @@
 -- Perubahan nasional hanya membandingkan provinsi yang melapor di kedua tanggal.
 -- Tanpa ini, rata-rata nasional tampak anjlok saat banyak provinsi libur melapor.
+-- is_low = 1 bila yang bisa dibandingkan kurang dari separuh provinsi.
 CREATE OR REPLACE VIEW v_national_change AS
 SELECT now_price.date,
        now_price.commodity_id,
@@ -7,8 +8,14 @@ SELECT now_price.date,
        COUNT(*) AS provinces,
        AVG(old_price.price) AS price_before,
        AVG(now_price.price) AS price_after,
-       AVG(now_price.price) / CAST(AVG(old_price.price) AS DOUBLE) - 1 AS change_pct
+       AVG(now_price.price) / CAST(AVG(old_price.price) AS DOUBLE) - 1 AS change_pct,
+       COUNT(*) < MAX(known.expected) / 2 AS is_low
 FROM fact_price AS now_price
+JOIN (
+  SELECT commodity_id, COUNT(DISTINCT province_id) AS expected
+  FROM fact_price
+  GROUP BY commodity_id
+) AS known ON known.commodity_id = now_price.commodity_id
 JOIN (SELECT '1 hari' AS period UNION ALL SELECT '7 hari') AS span
 JOIN fact_price AS old_price
   ON old_price.commodity_id = now_price.commodity_id

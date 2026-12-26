@@ -70,6 +70,31 @@ def test_extra_zero_is_flagged_for_checking(conn):
     assert (row["status"], row["event_no"]) == ("perlu_dicek", None)
 
 
+def test_doubling_that_lasts_is_a_real_spike(conn):
+    days = load(conn, FLAT + [20_000, 20_000])
+    assert on(conn, days[-2])["status"] == "lonjakan"
+
+
+def test_steep_climb_over_several_days_is_a_real_spike(conn):
+    """Cabai rawit hijau Sumatera Utara, akhir November 2025: tiga kali lipat dalam seminggu."""
+    days = load(conn, FLAT + [13_000, 17_000, 23_000, 31_000, 33_000])
+    row = on(conn, days[-1])
+    assert row["change_pct"] == pytest.approx(2.3)
+    assert row["status"] == "lonjakan"
+
+
+def test_recovery_from_a_low_typo_is_not_a_spike(conn):
+    days = load(conn, FLAT + [1_000] + [10_000] * 6)
+    assert on(conn, days[80])["status"] == "perlu_dicek"
+    assert on(conn, days[85])["status"] == "perlu_dicek"  # dibandingkan dengan harga yang salah
+    assert spikes(conn) == []
+
+
+def test_typo_does_not_hide_later_spikes(conn):
+    days = load(conn, FLAT + [100_000] + [10_000] * 20 + [10_500])
+    assert on(conn, days[-1])["status"] == "lonjakan"
+
+
 def test_price_after_long_gap_is_not_compared(conn):
     before = weekdays(80)
     after = before[-1] + timedelta(days=21)
@@ -130,6 +155,16 @@ def test_monday_is_compared_with_friday(december):
     row = national(december, date(2026, 12, 21), "1 hari")
     assert row["provinces"] == 32
     assert row["change_pct"] == pytest.approx(-0.021, abs=0.0005)
+
+
+def test_national_change_warns_when_few_provinces_can_be_compared(december):
+    """31 Desember lengkap, tetapi 24 Desember hanya 8 provinsi, jadi pembandingnya sedikit."""
+    full_day = parse_grid(FIXTURE.read_text(encoding="utf-8"))
+    rows = [PriceRow(date(2026, 12, 31), r.province, r.price) for r in full_day if r.date == date(2026, 12, 23)]
+    db.save_prices(december, CHILI, rows)
+    late = national(december, date(2026, 12, 31), "7 hari")
+    assert (late["provinces"], late["is_low"]) == (8, 1)
+    assert national(december, date(2026, 12, 21), "7 hari")["is_low"] == 0
 
 
 @pytest.mark.parametrize("day, expected", [(23, (32, 32, 0)), (24, (8, 32, 1))])

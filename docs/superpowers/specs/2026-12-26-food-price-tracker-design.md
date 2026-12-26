@@ -41,7 +41,7 @@ Awalnya Streamlit online yang dipilih, lalu diganti ke Power BI.
 - Parameter: `price_type_id=1` (pasar tradisional), `comcat_id=com_1` s.d. `com_21`, `province_id` dan `regency_id` kosong, `showKota=false`, `showPasar=false`, `tipe_laporan=1`, `start_date` dan `end_date` (`YYYY-MM-DD`).
 - Daftar referensi: `GetRefProvince` (34 provinsi) dan `GetRefCommodityAndCategory` (21 komoditas dalam 10 kategori).
 - Jawabannya satu baris per provinsi dan satu kolom per tanggal. Harga berupa teks seperti `"106,650"`; data kosong ditulis `"-"`, dan sesekali `"0"` pada data 2017. Baris dengan `level` 0 adalah rata-rata nasional versi BI.
-- Februari 2017 kosong; Juli 2017 berisi 27 baris; November 2017 berisi 33 baris. Awal pastinya ditemukan saat pengambilan data historis.
+- Data dimulai 27 Maret 2017. Rinciannya di `docs/kualitas-data.md`.
 - Menurut FAQ BI, survei dilakukan Senin–Jumat dan data diharapkan terbit sekitar pukul 13.00 WIB. Saat bencana, BI dapat memakai harga hari sebelumnya.
 
 **Kekurangan yang sudah terlihat**
@@ -118,7 +118,7 @@ Dihitung untuk setiap pasangan provinsi dan komoditas:
 
 Setiap kali harga masuk atau direvisi, lonjakan untuk tanggal yang terpengaruh dihitung ulang, supaya hasilnya selalu cocok dengan `fact_price`.
 
-Kenaikan ≥ 200% dalam seminggu diberi status "perlu dicek", karena kemungkinan besar salah ketik di sumber. **[penyesuaian]**
+Harga yang minimal 2 kali lipat atau maksimal separuh dari laporan sebelum dan sesudahnya diberi status "perlu dicek", karena kemungkinan besar salah catat di sumber. Harga itu tidak ikut membentuk gejolak normal. **[penyesuaian: awalnya "naik ≥ 200% seminggu", diganti setelah aturan itu ikut menandai kenaikan nyata di Sumatera Utara, Desember 2025]**
 
 Jika riwayatnya kurang, statusnya "belum bisa dinilai", bukan "normal".
 

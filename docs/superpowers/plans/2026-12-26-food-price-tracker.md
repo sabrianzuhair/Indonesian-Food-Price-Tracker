@@ -230,7 +230,7 @@ def test_quarters_cover_range_without_overlap():
   - Fixture 14–25 Desember, 24 Desember, periode `1 hari` → `provinces == 8`, `change_pct ≈ 0.011`.
   - Tanggal yang sama di `v_data_quality` → `reporting == 8`, `expected == 32`, `is_low == 1`.
 - [ ] **Step 2:** Tes → FAIL.
-- [ ] **Step 3:** Tulis `sql/spikes.sql`. Aturan ini sudah diuji di MySQL 8.4.3 pada data asli; hanya status `perlu_dicek` yang ditambahkan setelahnya. Untuk tiap komoditas, hapus baris lamanya lalu isi ulang dalam transaksi yang sama.
+- [ ] **Step 3:** Tulis `sql/spikes.sql`. Aturan ini sudah diuji di MySQL 8.4.3 pada data asli. *(Status `perlu_dicek` diperbaiki di Task 6; versi yang berlaku ada di `sql/spikes.sql`.)* Untuk tiap komoditas, hapus baris lamanya lalu isi ulang dalam transaksi yang sama.
 
 ```sql
 INSERT INTO fact_spike (date, province_id, commodity_id, change_pct, normal_limit, status, event_no)
@@ -311,7 +311,7 @@ FROM flagged f LEFT JOIN events e USING (date, province_id);
 | `Provinsi Melonjak` | Jumlah provinsi berstatus `lonjakan` pada `Tanggal Terakhir` |
 | `Harga Lonjakan` | Harga pada tanggal berstatus `lonjakan`, selain itu kosong (titik merah) |
 | `Provinsi Melapor` | Teks `reporting/expected`, misalnya `8/32` |
-| `Peringatan Data` | Jika `is_low = 1`: "Kurang dari separuh provinsi melapor. Baca angkanya dengan hati-hati." |
+| `Peringatan Data` | Jika `is_low = 1` di `v_data_quality` atau `v_national_change` (periode `7 hari`): "Kurang dari separuh provinsi melapor. Baca angkanya dengan hati-hati." |
 | `Jumlah Kejadian` | Jumlah unik provinsi + komoditas + `event_no` |
 
 - [ ] **Step 3:** 👤 Buat halaman 1 sesuai sketsa Spec bagian 8. Provinsi tanpa data harus abu-abu.
