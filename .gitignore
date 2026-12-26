@@ -1,8 +1,31 @@
+# Rahasia: password MySQL. Contoh kosongnya tetap diunggah.
+.env
+.env.*
+!.env.example
+
+# Data lengkap dari PIHPS tidak disebarkan ulang.
+# .pbix menyimpan seluruh data di dalamnya; yang diunggah hanya template .pbit.
+data/raw/
+*.pbix
+*.dump
+*.sql.gz
+
+# Python
 .venv/
 __pycache__/
+*.py[cod]
 .pytest_cache/
-.env
-data/raw/
+
+# Catatan proses
 logs/
-*.pbix
+*.log
+*.tmp
+
+# Editor, alat bantu, dan sistem operasi
+.vscode/
+.idea/
 .superpowers/
+.claude/settings.local.json
+Thumbs.db
+desktop.ini
+.DS_Store
