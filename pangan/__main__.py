@@ -1,11 +1,11 @@
-"""Perintah baris: python -m pangan init | backfill | daily"""
+"""Perintah baris: python -m pangan init | backfill | daily | spikes"""
 import argparse
 import sys
 from datetime import date
 
 import mysql.connector
 
-from pangan import config, db, pihps, pipeline
+from pangan import analysis, config, db, pihps, pipeline
 
 KNOWN_PROBLEMS = (
     config.ConfigError,
@@ -51,6 +51,16 @@ def _daily(settings: config.Settings, args: argparse.Namespace) -> None:
     print(f"Selesai: {_number(saved)} harga tersimpan atau diperbarui")
 
 
+def _spikes(settings: config.Settings, args: argparse.Namespace) -> None:
+    conn = db.connect(settings)
+    try:
+        analysis.refresh_spikes(conn, db.commodity_ids(conn))
+        conn.commit()
+    finally:
+        conn.close()
+    print("Selesai: lonjakan dihitung ulang")
+
+
 def _number(value: int) -> str:
     return f"{value:,}".replace(",", ".")
 
@@ -64,6 +74,7 @@ def main(argv: list[str] | None = None) -> int:
     backfill.add_argument("--end", type=date.fromisoformat, help="bawaan: hari ini")
     backfill.set_defaults(run=_backfill)
     commands.add_parser("daily", help="tarik ulang harga terbaru").set_defaults(run=_daily)
+    commands.add_parser("spikes", help="hitung ulang seluruh lonjakan").set_defaults(run=_spikes)
     args = parser.parse_args(argv)
     try:
         args.run(config.load_settings(), args)

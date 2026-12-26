@@ -55,11 +55,11 @@ def create_database(settings: Settings) -> None:
         connection.close()
 
 
-def run_sql_file(cursor, filename: str) -> None:
+def run_sql_file(cursor, filename: str, params: dict | None = None) -> None:
     script = (ROOT / "sql" / filename).read_text(encoding="utf-8")
     for statement in script.split(";\n"):
         if statement.strip():
-            cursor.execute(statement)
+            cursor.execute(statement, params or ())
 
 
 def _load_seed(cursor, filename: str, table: str) -> None:
@@ -74,9 +74,10 @@ def _load_seed(cursor, filename: str, table: str) -> None:
 
 
 def init_schema(conn) -> None:
-    """Membuat tabel dan mengisi data referensi. Aman dijalankan berulang."""
+    """Membuat tabel dan view, lalu mengisi data referensi. Aman dijalankan berulang."""
     cursor = conn.cursor()
     run_sql_file(cursor, "schema.sql")
+    run_sql_file(cursor, "views.sql")
     _load_seed(cursor, "provinces.csv", "dim_province")
     _load_seed(cursor, "commodities.csv", "dim_commodity")
     conn.commit()
@@ -107,6 +108,14 @@ def save_prices(conn, commodity_id: int, rows: list[PriceRow]) -> SaveResult:
         )
     cursor.close()
     return SaveResult(len(known), {row.province for row in rows} - province_ids.keys())
+
+
+def commodity_ids(conn) -> list[int]:
+    cursor = conn.cursor()
+    cursor.execute("SELECT commodity_id FROM dim_commodity ORDER BY commodity_id")
+    ids = [row[0] for row in cursor.fetchall()]
+    cursor.close()
+    return ids
 
 
 def latest_dates(conn) -> dict[int, date]:

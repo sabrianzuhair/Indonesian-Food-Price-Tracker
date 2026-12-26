@@ -1,5 +1,5 @@
 import json
-from datetime import date
+from datetime import date, timedelta
 
 import pytest
 
@@ -153,3 +153,23 @@ def test_damaged_raw_file_is_fetched_again(conn, tmp_path):
     (tmp_path / "16" / "2025-01-01_2025-03-31.json").write_text('{"data":[', encoding="utf-8")
     run_backfill(conn, *span, always(answer(date(2025, 1, 3))), raw_dir=tmp_path, today=TODAY)
     assert scalar(conn, "SELECT COUNT(*) FROM fact_price WHERE date = '2025-01-03'") == 1
+
+
+def test_daily_refreshes_spikes(filled):
+    calm = [pihps.PriceRow(TODAY - timedelta(days=n), "Bali", 50000) for n in range(3, 100)]
+    db.save_prices(filled, 16, calm)
+    filled.commit()
+
+    def fetch(commodity_id, start, end):
+        return answer(date(2026, 12, 25)) if commodity_id == 16 else EMPTY
+
+    run_daily(filled, TODAY, fetch)
+    assert scalar(filled, "SELECT status FROM fact_spike WHERE date = '2026-12-25'") == "lonjakan"
+
+
+def test_backfill_refreshes_spikes(conn, tmp_path):
+    week = {"no": "I", "name": "Bali", "level": 1}
+    week |= {f"{d:02}/01/2025": "50,000" for d in (1, 2, 3, 6, 7, 8, 9)}
+    text = json.dumps({"data": [week]})
+    run_backfill(conn, date(2025, 1, 1), date(2025, 3, 31), always(text), raw_dir=tmp_path, today=TODAY)
+    assert count(conn, "fact_spike") == 21 * 2

@@ -7,7 +7,7 @@ from datetime import date, timedelta
 from pathlib import Path
 from typing import Callable, Iterator
 
-from pangan import db
+from pangan import analysis, db
 from pangan.config import ROOT
 from pangan.pihps import FormatError, PriceRow, fetch_grid, parse_grid
 
@@ -58,7 +58,7 @@ def run_daily(conn, today: date, fetch: Fetch = fetch_grid) -> int:
             raise NeedsBackfill("Belum ada data. Jalankan dulu: python -m pangan backfill")
         jobs = [
             (commodity_id, *span)
-            for commodity_id in _commodity_ids(conn)
+            for commodity_id in db.commodity_ids(conn)
             for span in quarters(daily_start(latest.get(commodity_id, today), today), today)
         ]
         conn.rollback()  # lepaskan snapshot baca sebelum menunggu jaringan
@@ -66,6 +66,7 @@ def run_daily(conn, today: date, fetch: Fetch = fetch_grid) -> int:
             answers = list(results)  # seluruh jawaban harus terbaca sebelum ada yang disimpan
         for (commodity_id, _, _), rows in answers:
             run.save(commodity_id, rows)
+        analysis.refresh_spikes(conn, sorted(run.changed))
     return run.saved
 
 
@@ -84,13 +85,15 @@ def run_backfill(
         return _load_with_cache(fetch, job, raw_dir, is_final=job[2] < final_before)
 
     with _recorded_run(conn, "backfill") as run:
-        jobs = [(c, *span) for c in _commodity_ids(conn) for span in quarters(start, end)]
+        jobs = [(c, *span) for c in db.commodity_ids(conn) for span in quarters(start, end)]
         with closing(_load_in_order(jobs, load)) as results:
             for done, ((commodity_id, _, _), rows) in enumerate(results, start=1):
                 run.save(commodity_id, rows)
                 run.commit()
                 if done % 40 == 0 or done == len(jobs):
                     print(f"{done}/{len(jobs)} bagian", flush=True)
+        print("Menghitung lonjakan...", flush=True)
+        analysis.refresh_spikes(conn, sorted(run.changed))
     return run.saved
 
 
@@ -99,11 +102,14 @@ class _Run:
         self._conn = conn
         self.saved = 0
         self.committed = 0
+        self.changed: set[int] = set()  # komoditas yang menerima harga
         self.unknown_provinces: set[str] = set()
 
     def save(self, commodity_id: int, rows: list[PriceRow]) -> None:
         result = db.save_prices(self._conn, commodity_id, rows)
         self.saved += result.saved
+        if result.saved:
+            self.changed.add(commodity_id)
         self.unknown_provinces |= result.unknown_provinces
 
     def commit(self) -> None:
@@ -137,14 +143,6 @@ def _recorded_run(conn, mode: str) -> Iterator[_Run]:
         cursor.execute("SELECT RELEASE_LOCK(%s)", (lock_name(conn),))
         cursor.fetchall()
         cursor.close()
-
-
-def _commodity_ids(conn) -> list[int]:
-    cursor = conn.cursor()
-    cursor.execute("SELECT commodity_id FROM dim_commodity ORDER BY commodity_id")
-    ids = [row[0] for row in cursor.fetchall()]
-    cursor.close()
-    return ids
 
 
 def _load_in_order(jobs: list[Job], load: Callable) -> Iterator[tuple[Job, list[PriceRow]]]:

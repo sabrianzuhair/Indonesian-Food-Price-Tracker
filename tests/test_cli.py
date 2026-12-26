@@ -51,3 +51,10 @@ def test_lost_connection_is_one_clear_line(cli_env, conn, monkeypatch, capsys):
     monkeypatch.setattr(cli.pipeline, "run_daily", lost)
     assert cli.main(["daily"]) == 1
     assert "Lost connection" in capsys.readouterr().err
+
+
+def test_spikes_command_recomputes_everything(cli_env, conn, monkeypatch, capsys):
+    seen = []
+    monkeypatch.setattr(cli.analysis, "refresh_spikes", lambda conn, ids: seen.extend(ids))
+    assert cli.main(["spikes"]) == 0
+    assert seen == list(range(1, 22))
