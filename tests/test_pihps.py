@@ -30,7 +30,7 @@ def test_holiday_with_no_data():
     assert parse_grid('{"data":[]}') == []
 
 
-@pytest.mark.parametrize("empty", ['"-"', '""', "null"])
+@pytest.mark.parametrize("empty", ['"-"', '""', "null", '"0"'])  # "0" muncul di data 2017
 def test_known_empty_markers(empty):
     assert parse_grid('{"data":[{"name":"Bali","level":1,"14/12/2026":%s}]}' % empty) == []
 
@@ -42,7 +42,7 @@ def test_known_empty_markers(empty):
     '{"data":[{"level":1,"14/12/2026":"10,000"}]}',
     '{"data":[{"name":"Bali","level":2,"14/12/2026":"10,000"}]}',
     '{"data":[{"name":"Bali","level":1,"14/12/2026":"abc"}]}',
-    '{"data":[{"name":"Bali","level":1,"14/12/2026":"0"}]}',
+    '{"data":[{"name":"Bali","level":1,"14/12/2026":"0,000"}]}',
     '{"data":[{"name":"Bali","level":1,"14/12/2026":"10,00"}]}',
     '{"data":[{"name":"Bali","level":1,"2026-12-14":"10,000"}]}',
 ])

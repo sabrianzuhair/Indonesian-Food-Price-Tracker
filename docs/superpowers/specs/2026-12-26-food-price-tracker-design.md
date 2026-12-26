@@ -40,7 +40,7 @@ Awalnya Streamlit online yang dipilih, lalu diganti ke Power BI.
   `GET https://www.bi.go.id/hargapangan/WebSite/TabelHarga/GetGridDataKomoditas`
 - Parameter: `price_type_id=1` (pasar tradisional), `comcat_id=com_1` s.d. `com_21`, `province_id` dan `regency_id` kosong, `showKota=false`, `showPasar=false`, `tipe_laporan=1`, `start_date` dan `end_date` (`YYYY-MM-DD`).
 - Daftar referensi: `GetRefProvince` (34 provinsi) dan `GetRefCommodityAndCategory` (21 komoditas dalam 10 kategori).
-- Jawabannya satu baris per provinsi dan satu kolom per tanggal. Harga berupa teks seperti `"106,650"`; data kosong ditulis `"-"`. Baris dengan `level` 0 adalah rata-rata nasional versi BI.
+- Jawabannya satu baris per provinsi dan satu kolom per tanggal. Harga berupa teks seperti `"106,650"`; data kosong ditulis `"-"`, dan sesekali `"0"` pada data 2017. Baris dengan `level` 0 adalah rata-rata nasional versi BI.
 - Februari 2017 kosong; Juli 2017 berisi 27 baris; November 2017 berisi 33 baris. Awal pastinya ditemukan saat pengambilan data historis.
 - Menurut FAQ BI, survei dilakukan Senin–Jumat dan data diharapkan terbit sekitar pukul 13.00 WIB. Saat bencana, BI dapat memakai harga hari sebelumnya.
 

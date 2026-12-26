@@ -14,7 +14,7 @@ RETRY_DELAYS = (2, 4, 8)
 
 NATIONAL_LEVEL, PROVINCE_LEVEL = 0, 1
 LABEL_COLUMNS = {"no", "name", "level"}
-EMPTY_CELLS = (None, "", "-")
+EMPTY_CELLS = (None, "", "-", "0")
 PRICE_PATTERN = re.compile(r"\d{1,3}(,\d{3})*")
 
 
