@@ -1,10 +1,13 @@
 """Koneksi, skema, dan penyimpanan data di MySQL."""
 import csv
+from dataclasses import dataclass
+from datetime import date
 
 import mysql.connector
 from mysql.connector import errorcode
 
 from pangan.config import ROOT, Settings
+from pangan.pihps import PriceRow
 
 SEED_DIR = ROOT / "data" / "seed"
 
@@ -76,5 +79,59 @@ def init_schema(conn) -> None:
     run_sql_file(cursor, "schema.sql")
     _load_seed(cursor, "provinces.csv", "dim_province")
     _load_seed(cursor, "commodities.csv", "dim_commodity")
+    conn.commit()
+    cursor.close()
+
+
+@dataclass(frozen=True)
+class SaveResult:
+    saved: int
+    unknown_provinces: set[str]
+
+
+def save_prices(conn, commodity_id: int, rows: list[PriceRow]) -> SaveResult:
+    """Menyimpan atau memperbarui harga. Pemanggil yang melakukan commit."""
+    cursor = conn.cursor()
+    cursor.execute("SELECT name, province_id FROM dim_province")
+    province_ids = dict(cursor.fetchall())
+    known = [
+        (commodity_id, province_ids[row.province], row.date, row.price)
+        for row in rows
+        if row.province in province_ids
+    ]
+    if known:
+        cursor.executemany(
+            "INSERT INTO fact_price (commodity_id, province_id, date, price) VALUES (%s, %s, %s, %s) "
+            "AS new ON DUPLICATE KEY UPDATE price = new.price",
+            known,
+        )
+    cursor.close()
+    return SaveResult(len(known), {row.province for row in rows} - province_ids.keys())
+
+
+def latest_dates(conn) -> dict[int, date]:
+    cursor = conn.cursor()
+    cursor.execute("SELECT commodity_id, MAX(date) FROM fact_price GROUP BY commodity_id")
+    latest = dict(cursor.fetchall())
+    cursor.close()
+    return latest
+
+
+def start_run(conn, mode: str) -> int:
+    cursor = conn.cursor()
+    cursor.execute("INSERT INTO etl_run (mode) VALUES (%s)", (mode,))
+    run_id = cursor.lastrowid
+    conn.commit()
+    cursor.close()
+    return run_id
+
+
+def finish_run(conn, run_id: int, status: str, rows_saved: int, message: str = "") -> None:
+    cursor = conn.cursor()
+    cursor.execute(
+        "UPDATE etl_run SET status = %s, rows_saved = %s, message = %s, finished_at = NOW() "
+        "WHERE run_id = %s",
+        (status, rows_saved, message, run_id),
+    )
     conn.commit()
     cursor.close()
