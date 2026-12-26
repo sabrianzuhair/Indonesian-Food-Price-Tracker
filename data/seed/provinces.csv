@@ -1,0 +1,35 @@
+province_id,name,region
+1,Aceh,Sumatera
+2,Sumatera Utara,Sumatera
+3,Sumatera Barat,Sumatera
+4,Riau,Sumatera
+5,Kepulauan Riau,Sumatera
+6,Jambi,Sumatera
+7,Bengkulu,Sumatera
+8,Sumatera Selatan,Sumatera
+9,Kepulauan Bangka Belitung,Sumatera
+10,Lampung,Sumatera
+11,Banten,Jawa
+12,Jawa Barat,Jawa
+13,DKI Jakarta,Jawa
+14,Jawa Tengah,Jawa
+15,DI Yogyakarta,Jawa
+16,Jawa Timur,Jawa
+17,Bali,Bali & Nusa Tenggara
+18,Nusa Tenggara Barat,Bali & Nusa Tenggara
+19,Nusa Tenggara Timur,Bali & Nusa Tenggara
+20,Kalimantan Barat,Kalimantan
+21,Kalimantan Selatan,Kalimantan
+22,Kalimantan Tengah,Kalimantan
+23,Kalimantan Timur,Kalimantan
+24,Kalimantan Utara,Kalimantan
+25,Gorontalo,Sulawesi
+26,Sulawesi Selatan,Sulawesi
+27,Sulawesi Tenggara,Sulawesi
+28,Sulawesi Tengah,Sulawesi
+29,Sulawesi Utara,Sulawesi
+30,Sulawesi Barat,Sulawesi
+31,Maluku,Maluku & Papua
+32,Maluku Utara,Maluku & Papua
+33,Papua,Maluku & Papua
+34,Papua Barat,Maluku & Papua
