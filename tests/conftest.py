@@ -23,7 +23,7 @@ def _schema(settings):
 def conn(settings, _schema):
     connection = db.connect(settings)
     cursor = connection.cursor()
-    for table in ("fact_spike", "fact_price", "etl_run"):
+    for table in ("fact_spike", "suspect_price", "fact_price", "etl_run"):
         cursor.execute(f"DELETE FROM {table}")
     connection.commit()
     yield connection

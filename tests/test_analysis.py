@@ -75,6 +75,19 @@ def test_doubling_that_lasts_is_a_real_spike(conn):
     assert on(conn, days[-2])["status"] == "lonjakan"
 
 
+@pytest.mark.parametrize("wrong", [71_500, 2_000])
+def test_typo_repeated_in_the_next_report_is_flagged(conn, wrong):
+    """Minyak goreng curah Papua Barat, Februari 2020: 13.000, lalu 71.500 dua kali, lalu 13.000."""
+    days = load(conn, FLAT + [wrong, wrong] + [10_000] * 6)
+    assert [on(conn, day)["status"] for day in days[80:82]] == ["perlu_dicek"] * 2
+    assert spikes(conn) == []
+
+
+def test_doubling_for_three_reports_is_a_real_spike(conn):
+    days = load(conn, FLAT + [20_000] * 3 + [10_000] * 6)
+    assert [on(conn, day)["status"] for day in days[80:83]] == ["lonjakan"] * 3
+
+
 def test_steep_climb_over_several_days_is_a_real_spike(conn):
     """Cabai rawit hijau Sumatera Utara, akhir November 2025: tiga kali lipat dalam seminggu."""
     days = load(conn, FLAT + [13_000, 17_000, 23_000, 31_000, 33_000])
@@ -167,6 +180,30 @@ def test_national_change_warns_when_few_provinces_can_be_compared(december):
     assert national(december, date(2026, 12, 21), "7 hari")["is_low"] == 0
 
 
+def load_two_provinces(conn, papua):
+    """Bali tetap 10.000; Papua Barat mengikuti harga yang diberikan."""
+    days = weekdays(len(papua))
+    rows = [PriceRow(d, "Bali", 10_000) for d in days]
+    rows += [PriceRow(d, "Papua Barat", p) for d, p in zip(days, papua)]
+    db.save_prices(conn, CHILI, rows)
+    analysis.refresh_spikes(conn, [CHILI])
+    return days
+
+
+def test_typo_does_not_move_the_national_change(conn):
+    days = load_two_provinces(conn, FLAT + [100_000] + [10_000] * 6)
+    typo_day = national(conn, days[80], "7 hari")
+    assert (typo_day["provinces"], typo_day["change_pct"]) == (1, pytest.approx(0))
+    week_later = national(conn, days[85], "7 hari")  # pembandingnya harga yang salah
+    assert (week_later["provinces"], week_later["change_pct"]) == (1, pytest.approx(0))
+    assert national(conn, days[86], "7 hari")["provinces"] == 2
+
+
+def test_real_spike_still_moves_the_national_change(conn):
+    days = load_two_provinces(conn, FLAT + [12_000])
+    assert national(conn, days[80], "7 hari")["change_pct"] == pytest.approx(0.1)
+
+
 @pytest.mark.parametrize("day, expected", [(23, (32, 32, 0)), (24, (8, 32, 1))])
 def test_data_quality_warns_when_few_provinces_report(december, day, expected):
     cursor = december.cursor()
@@ -194,3 +231,15 @@ def test_price_detail_counts_each_event_once(conn):
     days = load(conn, FLAT + [10_500] * 11 + [13_650])
     starts = [row["date"] for row in details(conn) if row["is_event_start"]]
     assert starts == [days[80], days[91]]
+
+
+def test_price_detail_marks_only_the_wrong_price(conn):
+    days = load(conn, FLAT + [100_000] + [10_000] * 6)
+    assert [row["date"] for row in details(conn) if row["is_suspect"]] == [days[80]]
+
+
+def test_corrected_typo_is_no_longer_suspect(conn):
+    days = load(conn, FLAT + [100_000] + [10_000] * 6)
+    db.save_prices(conn, CHILI, [PriceRow(days[80], "Bali", 10_000)])
+    analysis.refresh_spikes(conn, [CHILI])
+    assert [row for row in details(conn) if row["is_suspect"]] == []

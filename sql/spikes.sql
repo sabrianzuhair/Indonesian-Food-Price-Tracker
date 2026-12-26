@@ -6,29 +6,46 @@
 --                      menaikkan batasnya sendiri.
 -- Lonjakan           : naik minimal 5% DAN melewati gejolak normal.
 -- Satu kejadian      : lonjakan yang berjarak maksimal 10 hari.
--- Perlu dicek        : harga minimal 2 kali atau maksimal separuh dari laporan sebelum DAN
---                      sesudahnya, ciri salah catat. Untuk laporan terbaru, yang belum
---                      punya laporan sesudahnya, cukup dibanding laporan sebelumnya.
+-- Perlu dicek        : harga yang kemungkinan salah catat, yaitu minimal 2 kali atau maksimal
+--                      separuh dari laporan sebelum DAN sesudahnya, selama satu atau dua laporan.
+--                      Lonjakan yang bertahan tiga laporan dianggap nyata. Laporan pertama dan
+--                      terakhir tiap provinsi hanya punya satu tetangga, jadi cukup dibanding itu.
 --                      Harga seperti ini tidak ikut membentuk gejolak normal.
+
+DELETE FROM suspect_price WHERE commodity_id = %(commodity_id)s;
+
+INSERT INTO suspect_price (commodity_id, province_id, date)
+WITH neighbours AS (
+  SELECT commodity_id, province_id, date,
+         CAST(price AS DOUBLE) AS price,
+         LAG(price, 2) OVER w AS before_2,
+         LAG(price) OVER w AS before_1,
+         LEAD(price) OVER w AS after_1,
+         LEAD(price, 2) OVER w AS after_2
+  FROM fact_price
+  WHERE commodity_id = %(commodity_id)s
+  WINDOW w AS (PARTITION BY province_id ORDER BY date)
+)
+SELECT commodity_id, province_id, date
+FROM neighbours
+WHERE -- salah pada satu laporan
+      price >= 2 * GREATEST(COALESCE(before_1, after_1), COALESCE(after_1, before_1))
+   OR price <= 0.5 * LEAST(COALESCE(before_1, after_1), COALESCE(after_1, before_1))
+      -- salah pada laporan ini dan laporan berikutnya
+   OR LEAST(price, after_1) >= 2 * GREATEST(before_1, after_2)
+   OR GREATEST(price, after_1) <= 0.5 * LEAST(before_1, after_2)
+      -- salah pada laporan ini dan laporan sebelumnya
+   OR LEAST(before_1, price) >= 2 * GREATEST(before_2, after_1)
+   OR GREATEST(before_1, price) <= 0.5 * LEAST(before_2, after_1);
 
 DELETE FROM fact_spike WHERE commodity_id = %(commodity_id)s;
 
 INSERT INTO fact_spike (date, province_id, commodity_id, change_pct, normal_limit, status, event_no)
-WITH neighbours AS (
-  SELECT date, province_id, commodity_id, price,
-         price / CAST(LAG(price) OVER w AS DOUBLE) AS vs_previous,
-         price / CAST(LEAD(price) OVER w AS DOUBLE) AS vs_next
-  FROM fact_price
-  WHERE commodity_id = %(commodity_id)s
-  WINDOW w AS (PARTITION BY province_id ORDER BY date)
-), checked AS (
-  SELECT n.*,
-         COALESCE(
-           LEAST(COALESCE(vs_previous, vs_next), COALESCE(vs_next, vs_previous)) >= 2
-           OR GREATEST(COALESCE(vs_previous, vs_next), COALESCE(vs_next, vs_previous)) <= 0.5,
-           0
-         ) AS is_suspect
-  FROM neighbours n
+WITH checked AS (
+  SELECT p.date, p.province_id, p.commodity_id, p.price, x.date IS NOT NULL AS is_suspect
+  FROM fact_price p
+  LEFT JOIN suspect_price x USING (commodity_id, province_id, date)
+  WHERE p.commodity_id = %(commodity_id)s
 ), lagged AS (
   SELECT date, province_id, commodity_id, price, is_suspect,
          LAG(is_suspect, 5) OVER w AS suspect_before,

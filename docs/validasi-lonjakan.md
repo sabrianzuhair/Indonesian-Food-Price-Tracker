@@ -165,6 +165,15 @@ WHERE c.name = 'Cabai Rawit Merah';
 
 ### Mengapa bukan batas tetap 10%
 
+Pada 2025, aturan adaptif menangkap 6 kejadian lonjakan Beras Medium I. Satu kejadian bisa berlangsung beberapa hari, jadi jumlah harinya di tabel lebih banyak (14).
+
+```sql
+SELECT SUM(v.is_event_start) AS kejadian
+FROM v_price_detail AS v
+JOIN dim_commodity AS c USING (commodity_id)
+WHERE c.name = 'Beras Kualitas Medium I' AND v.date BETWEEN '2025-01-01' AND '2025-12-31';
+```
+
 Jumlah hari-provinsi pada 2025 yang naik minimal 10%, dibanding yang ditandai aturan adaptif:
 
 | Komoditas | Naik ≥10% | Aturan adaptif |

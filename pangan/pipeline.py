@@ -172,6 +172,8 @@ def _load_with_cache(fetch: Fetch, job: Job, raw_dir: Path, is_final: bool) -> l
         except FormatError:
             pass  # file rusak, ambil ulang
     text, rows = _download(fetch, job)
+    if not is_final:
+        return rows  # masih bisa direvisi BI, jadi jangan disimpan sebagai jawaban final
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_suffix(".tmp")
     temporary.write_text(text, encoding="utf-8")

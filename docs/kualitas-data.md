@@ -48,15 +48,24 @@ Efeknya terasa juga seminggu kemudian: 31 Desember bisa lengkap, tetapi pembandi
 
 ## Harga yang kemungkinan salah catat
 
-Ada 49 harga yang minimal 2 kali lipat atau maksimal separuh dari laporan sebelum **dan** sesudahnya. Contoh:
+Ada 81 harga yang minimal 2 kali lipat atau maksimal separuh dari laporan di sekitarnya, lalu langsung kembali:
+
+- 49 salah pada satu laporan saja;
+- 4 salah pada dua laporan berturut-turut (dua kejadian);
+- 28 ada di laporan pertama atau terakhir suatu provinsi, sehingga hanya bisa dibandingkan dengan satu tetangga. Hampir semuanya dari tahun 2017.
+
+Contoh:
 
 | Tanggal | Komoditas | Provinsi | Sebelum | Tercatat | Sesudah |
 |---|---|---|---|---|---|
 | 2020-06-26 | Bawang Putih | Papua Barat | 55.000 | 235.000 | 45.000 |
 | 2022-04-04 | Cabai Merah Keriting | DI Yogyakarta | 36.250 | 143.750 | 43.750 |
 | 2019-11-07 | Minyak Goreng Curah | Papua Barat | 11.500 | 65.500 | 11.500 |
+| 2020-02-26 dan 2020-03-02 | Minyak Goreng Curah | Papua Barat | 13.000 | 71.500 | 13.000 |
 
-Harga ini disimpan apa adanya, tetapi berstatus `perlu_dicek`: tidak dihitung sebagai lonjakan dan tidak ikut membentuk gejolak normal.
+Harga ini disimpan apa adanya, tetapi berstatus `perlu_dicek`: tidak dihitung sebagai lonjakan, tidak ikut membentuk gejolak normal, dan tidak ikut rata-rata nasional di dashboard.
+
+Tanpa pengecualian ini, satu harga bisa menggeser angka nasional. Pada 26 Juni 2020, perubahan 7 hari bawang putih terbaca +13,9% karena satu harga di Papua Barat; tanpa harga itu, hasilnya −5,3%.
 
 Kenaikan tajam yang bertahan tetap dihitung sebagai lonjakan. Contoh: Cabai Rawit Hijau di Sumatera Utara naik dari Rp30.850 (21 November 2025) ke Rp105.750 (2 Desember 2025).
 
@@ -68,4 +77,5 @@ Kenaikan tajam yang bertahan tetap dihitung sebagai lonjakan. Contoh: Cabai Rawi
 ## Batasan
 
 - Pemeriksaan salah catat hanya menangkap kesalahan 2 kali lipat atau lebih. Kesalahan yang lebih kecil bisa lolos.
+- Kesalahan yang terulang pada tiga laporan atau lebih dianggap kenaikan nyata. Sebaliknya, kenaikan nyata yang hanya bertahan dua laporan bisa ikut tertandai. Contoh yang belum pasti: Cabai Rawit Merah di Maluku Utara, 28–29 Mei 2020 (45.000 → 100.000 → 50.000).
 - Laporan terbaru hanya bisa dibandingkan dengan laporan sebelumnya, jadi statusnya bisa berubah sehari kemudian.

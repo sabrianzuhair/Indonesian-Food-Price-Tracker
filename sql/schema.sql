@@ -46,6 +46,16 @@ CREATE TABLE IF NOT EXISTS fact_spike (
   FOREIGN KEY (province_id) REFERENCES dim_province (province_id)
 );
 
+-- Harga yang kemungkinan salah catat. Harga aslinya tetap ada di fact_price.
+CREATE TABLE IF NOT EXISTS suspect_price (
+  commodity_id INT NOT NULL,
+  province_id  INT NOT NULL,
+  date         DATE NOT NULL,
+  PRIMARY KEY (commodity_id, province_id, date),
+  FOREIGN KEY (commodity_id) REFERENCES dim_commodity (commodity_id),
+  FOREIGN KEY (province_id) REFERENCES dim_province (province_id)
+);
+
 CREATE TABLE IF NOT EXISTS etl_run (
   run_id      INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
   mode        VARCHAR(10) NOT NULL,

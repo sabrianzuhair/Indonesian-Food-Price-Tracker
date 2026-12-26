@@ -147,6 +147,18 @@ def test_recent_quarter_is_always_fetched_again(conn, tmp_path):
     assert len(asked) == 42
 
 
+def test_revision_survives_a_later_backfill(conn, tmp_path):
+    """Triwulan yang diambil saat masih bisa direvisi tidak boleh dibaca lagi dari file lama."""
+    span = (date(2026, 10, 1), date(2026, 12, 31))
+    price = "SELECT MAX(price) FROM fact_price WHERE date = '2026-12-24'"
+    run_backfill(conn, *span, always(answer(date(2026, 12, 24))), raw_dir=tmp_path, today=date(2027, 1, 4))
+    before = scalar(conn, price)
+    revised = answer(date(2026, 12, 24), "66,000")
+    run_backfill(conn, *span, always(revised), raw_dir=tmp_path, today=date(2027, 2, 1))
+    assert before != 66_000
+    assert scalar(conn, price) == 66_000
+
+
 def test_damaged_raw_file_is_fetched_again(conn, tmp_path):
     span = (date(2025, 1, 1), date(2025, 3, 31))
     run_backfill(conn, *span, always(answer(date(2025, 1, 2))), raw_dir=tmp_path, today=TODAY)
