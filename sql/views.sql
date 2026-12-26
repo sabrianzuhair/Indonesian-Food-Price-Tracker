@@ -41,3 +41,22 @@ JOIN (
   FROM fact_price
   GROUP BY commodity_id
 ) AS known USING (commodity_id);
+
+-- Satu baris per harga, lengkap dengan status lonjakannya. Dipakai oleh Power BI.
+-- is_event_start = 1 hanya pada hari pertama tiap kejadian, agar kejadian terhitung sekali.
+CREATE OR REPLACE VIEW v_price_detail AS
+SELECT p.date,
+       p.commodity_id,
+       p.province_id,
+       p.price,
+       s.change_pct,
+       COALESCE(s.status, 'belum_bisa_dinilai') AS status,
+       first_day.date IS NOT NULL AS is_event_start
+FROM fact_price AS p
+LEFT JOIN fact_spike AS s USING (commodity_id, province_id, date)
+LEFT JOIN (
+  SELECT commodity_id, province_id, MIN(date) AS date
+  FROM fact_spike
+  WHERE event_no IS NOT NULL
+  GROUP BY commodity_id, province_id, event_no
+) AS first_day USING (commodity_id, province_id, date);

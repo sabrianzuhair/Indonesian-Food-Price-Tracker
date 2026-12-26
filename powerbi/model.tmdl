@@ -1,0 +1,379 @@
+createOrReplace
+
+	/// Kalender sampai tanggal harga terakhir.
+	table Kalender
+		dataCategory: Time
+
+		column Tanggal
+			dataType: dateTime
+			isKey
+			formatString: dd mmm yyyy
+			summarizeBy: none
+			sourceColumn: Tanggal
+
+		column Tahun
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: Tahun
+
+		column Bulan
+			dataType: int64
+			isHidden
+			summarizeBy: none
+			sourceColumn: Bulan
+
+		column 'Nama Bulan'
+			dataType: string
+			sortByColumn: Bulan
+			summarizeBy: none
+			sourceColumn: Nama Bulan
+
+		partition Kalender = m
+			mode: import
+			source =
+					let
+						Sumber = Odbc.Query("Driver={MySQL ODBC 9.6 Unicode Driver};Server=127.0.0.1;Port=3306;Database=pangan;", "SELECT date, year, month, month_name FROM dim_date WHERE date <= (SELECT MAX(date) FROM fact_price)"),
+						Nama = Table.RenameColumns(Sumber, {{"date", "Tanggal"}, {"year", "Tahun"}, {"month", "Bulan"}, {"month_name", "Nama Bulan"}}),
+						Tipe = Table.TransformColumnTypes(Nama, {{"Tanggal", type date}, {"Tahun", Int64.Type}, {"Bulan", Int64.Type}, {"Nama Bulan", type text}})
+					in
+						Tipe
+
+	/// 21 komoditas PIHPS.
+	table Komoditas
+
+		column commodity_id
+			dataType: int64
+			isKey
+			isHidden
+			summarizeBy: none
+			sourceColumn: commodity_id
+
+		column Komoditas
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Komoditas
+
+		column Kategori
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Kategori
+
+		column Satuan
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Satuan
+
+		column Ditonjolkan
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: Ditonjolkan
+
+		partition Komoditas = m
+			mode: import
+			source =
+					let
+						Sumber = Odbc.Query("Driver={MySQL ODBC 9.6 Unicode Driver};Server=127.0.0.1;Port=3306;Database=pangan;", "SELECT commodity_id, name, category, unit, is_featured FROM dim_commodity"),
+						Nama = Table.RenameColumns(Sumber, {{"name", "Komoditas"}, {"category", "Kategori"}, {"unit", "Satuan"}, {"is_featured", "Ditonjolkan"}}),
+						Tipe = Table.TransformColumnTypes(Nama, {{"commodity_id", Int64.Type}, {"Komoditas", type text}, {"Kategori", type text}, {"Satuan", type text}, {"Ditonjolkan", Int64.Type}})
+					in
+						Tipe
+
+	/// 34 provinsi PIHPS.
+	table Provinsi
+
+		column province_id
+			dataType: int64
+			isKey
+			isHidden
+			summarizeBy: none
+			sourceColumn: province_id
+
+		column Provinsi
+			dataType: string
+			dataCategory: StateOrProvince
+			summarizeBy: none
+			sourceColumn: Provinsi
+
+		column Wilayah
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Wilayah
+
+		partition Provinsi = m
+			mode: import
+			source =
+					let
+						Sumber = Odbc.Query("Driver={MySQL ODBC 9.6 Unicode Driver};Server=127.0.0.1;Port=3306;Database=pangan;", "SELECT province_id, name, region FROM dim_province"),
+						Nama = Table.RenameColumns(Sumber, {{"name", "Provinsi"}, {"region", "Wilayah"}}),
+						Tipe = Table.TransformColumnTypes(Nama, {{"province_id", Int64.Type}, {"Provinsi", type text}, {"Wilayah", type text}})
+					in
+						Tipe
+
+	/// Satu baris per harga harian per provinsi, dengan status lonjakannya.
+	table Harga
+
+		/// Tanggal laporan terakhir dalam filter. Sama untuk semua provinsi di peta.
+		measure 'Tanggal Terakhir' = ```
+				CALCULATE ( MAX ( Harga[Tanggal] ), ALLSELECTED ( Provinsi ) )
+				```
+			formatString: dd mmm yyyy
+
+		/// Rata-rata harga antarprovinsi pada tanggal terakhir.
+		measure 'Harga Rata-rata' = ```
+				VAR tanggal = [Tanggal Terakhir]
+				RETURN
+				    CALCULATE ( AVERAGE ( Harga[Harga] ), Kalender[Tanggal] = tanggal )
+				```
+			formatString: \R\p#,0
+
+		/// Untuk grafik garis. Hari saat kurang dari separuh provinsi melapor dilewati agar tidak tampak anjlok.
+		measure 'Harga Tren' = ```
+				VAR tanggal = [Tanggal Terakhir]
+				VAR dataKurang =
+				    CALCULATE ( MAX ( Kualitas[Data Kurang] ), Kalender[Tanggal] = tanggal )
+				RETURN
+				    IF ( HASONEVALUE ( Provinsi[Provinsi] ) || dataKurang = 0, [Harga Rata-rata] )
+				```
+			formatString: \R\p#,0
+
+		/// Titik merah di grafik garis. Hanya muncul bila satu provinsi dipilih.
+		measure 'Harga Lonjakan' = ```
+				IF (
+				    HASONEVALUE ( Provinsi[Provinsi] ),
+				    CALCULATE ( [Harga Rata-rata], KEEPFILTERS ( Harga[Status] = "lonjakan" ) )
+				)
+				```
+			formatString: \R\p#,0
+
+		/// Satu provinsi: dibanding 5 laporan sebelumnya. Nasional: hanya provinsi yang melapor di kedua tanggal.
+		measure 'Perubahan 7 Hari' = ```
+				VAR tanggal = [Tanggal Terakhir]
+				RETURN
+				    IF (
+				        HASONEVALUE ( Provinsi[Provinsi] ),
+				        CALCULATE (
+				            MAX ( Harga[Perubahan] ),
+				            Kalender[Tanggal] = tanggal,
+				            Harga[Status] <> "perlu_dicek"
+				        ),
+				        CALCULATE (
+				            MAX ( Nasional[Perubahan] ),
+				            Kalender[Tanggal] = tanggal,
+				            Nasional[Periode] = "7 hari"
+				        )
+				    )
+				```
+			formatString: +0.0%;-0.0%;0.0%
+
+		/// Jumlah provinsi berstatus lonjakan pada tanggal terakhir.
+		measure 'Provinsi Melonjak' = ```
+				VAR tanggal = [Tanggal Terakhir]
+				RETURN
+				    CALCULATE (
+				        DISTINCTCOUNT ( Harga[province_id] ),
+				        Kalender[Tanggal] = tanggal,
+				        Harga[Status] = "lonjakan"
+				    ) + 0
+				```
+			formatString: 0
+
+		/// Contoh: 8/34.
+		measure 'Provinsi Melapor' = ```
+				VAR tanggal = [Tanggal Terakhir]
+				RETURN
+				    CALCULATE (
+				        MAX ( Kualitas[Melapor] ) & "/" & MAX ( Kualitas[Pernah Melapor] ),
+				        Kalender[Tanggal] = tanggal
+				    )
+				```
+
+		/// Muncul bila angka nasional berasal dari kurang dari separuh provinsi.
+		measure 'Peringatan Data' = ```
+				VAR tanggal = [Tanggal Terakhir]
+				VAR hariIniKurang =
+				    CALCULATE ( MAX ( Kualitas[Data Kurang] ), Kalender[Tanggal] = tanggal )
+				VAR pembandingKurang =
+				    CALCULATE (
+				        MAX ( Nasional[Data Kurang] ),
+				        Kalender[Tanggal] = tanggal,
+				        Nasional[Periode] = "7 hari"
+				    )
+				RETURN
+				    IF (
+				        hariIniKurang + pembandingKurang > 0,
+				        "Kurang dari separuh provinsi melapor. Baca angkanya dengan hati-hati.",
+				        ""
+				    )
+				```
+
+		/// Tiap kejadian lonjakan dihitung sekali, pada hari pertamanya.
+		measure 'Jumlah Kejadian' = ```
+				CALCULATE ( COUNTROWS ( Harga ), Harga[Awal Kejadian] = 1 )
+				```
+			formatString: #,0
+
+		column Tanggal
+			dataType: dateTime
+			formatString: dd mmm yyyy
+			summarizeBy: none
+			sourceColumn: Tanggal
+
+		column commodity_id
+			dataType: int64
+			isHidden
+			summarizeBy: none
+			sourceColumn: commodity_id
+
+		column province_id
+			dataType: int64
+			isHidden
+			summarizeBy: none
+			sourceColumn: province_id
+
+		column Harga
+			dataType: int64
+			formatString: \R\p#,0
+			summarizeBy: none
+			sourceColumn: Harga
+
+		column Perubahan
+			dataType: double
+			formatString: +0.0%;-0.0%;0.0%
+			summarizeBy: none
+			sourceColumn: Perubahan
+
+		column Status
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Status
+
+		column 'Awal Kejadian'
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: Awal Kejadian
+
+		partition Harga = m
+			mode: import
+			source =
+					let
+						Sumber = Odbc.Query("Driver={MySQL ODBC 9.6 Unicode Driver};Server=127.0.0.1;Port=3306;Database=pangan;", "SELECT date, commodity_id, province_id, price, change_pct, status, is_event_start FROM v_price_detail"),
+						Nama = Table.RenameColumns(Sumber, {{"date", "Tanggal"}, {"price", "Harga"}, {"change_pct", "Perubahan"}, {"status", "Status"}, {"is_event_start", "Awal Kejadian"}}),
+						Tipe = Table.TransformColumnTypes(Nama, {{"Tanggal", type date}, {"commodity_id", Int64.Type}, {"province_id", Int64.Type}, {"Harga", Int64.Type}, {"Perubahan", type number}, {"Status", type text}, {"Awal Kejadian", Int64.Type}})
+					in
+						Tipe
+
+	/// Perubahan nasional dari provinsi yang melapor di kedua tanggal.
+	table Nasional
+
+		column Tanggal
+			dataType: dateTime
+			isHidden
+			formatString: dd mmm yyyy
+			summarizeBy: none
+			sourceColumn: Tanggal
+
+		column commodity_id
+			dataType: int64
+			isHidden
+			summarizeBy: none
+			sourceColumn: commodity_id
+
+		column Periode
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Periode
+
+		column 'Jumlah Provinsi'
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: Jumlah Provinsi
+
+		column Perubahan
+			dataType: double
+			formatString: +0.0%;-0.0%;0.0%
+			summarizeBy: none
+			sourceColumn: Perubahan
+
+		column 'Data Kurang'
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: Data Kurang
+
+		partition Nasional = m
+			mode: import
+			source =
+					let
+						Sumber = Odbc.Query("Driver={MySQL ODBC 9.6 Unicode Driver};Server=127.0.0.1;Port=3306;Database=pangan;", "SELECT date, commodity_id, period, provinces, change_pct, is_low FROM v_national_change"),
+						Nama = Table.RenameColumns(Sumber, {{"date", "Tanggal"}, {"period", "Periode"}, {"provinces", "Jumlah Provinsi"}, {"change_pct", "Perubahan"}, {"is_low", "Data Kurang"}}),
+						Tipe = Table.TransformColumnTypes(Nama, {{"Tanggal", type date}, {"commodity_id", Int64.Type}, {"Periode", type text}, {"Jumlah Provinsi", Int64.Type}, {"Perubahan", type number}, {"Data Kurang", Int64.Type}})
+					in
+						Tipe
+
+	/// Jumlah provinsi yang melapor per hari dan komoditas.
+	table Kualitas
+
+		column Tanggal
+			dataType: dateTime
+			isHidden
+			formatString: dd mmm yyyy
+			summarizeBy: none
+			sourceColumn: Tanggal
+
+		column commodity_id
+			dataType: int64
+			isHidden
+			summarizeBy: none
+			sourceColumn: commodity_id
+
+		column Melapor
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: Melapor
+
+		column 'Pernah Melapor'
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: Pernah Melapor
+
+		column 'Data Kurang'
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: Data Kurang
+
+		partition Kualitas = m
+			mode: import
+			source =
+					let
+						Sumber = Odbc.Query("Driver={MySQL ODBC 9.6 Unicode Driver};Server=127.0.0.1;Port=3306;Database=pangan;", "SELECT date, commodity_id, reporting, expected, is_low FROM v_data_quality"),
+						Nama = Table.RenameColumns(Sumber, {{"date", "Tanggal"}, {"reporting", "Melapor"}, {"expected", "Pernah Melapor"}, {"is_low", "Data Kurang"}}),
+						Tipe = Table.TransformColumnTypes(Nama, {{"Tanggal", type date}, {"commodity_id", Int64.Type}, {"Melapor", Int64.Type}, {"Pernah Melapor", Int64.Type}, {"Data Kurang", Int64.Type}})
+					in
+						Tipe
+
+	relationship Harga_Kalender
+		fromColumn: Harga.Tanggal
+		toColumn: Kalender.Tanggal
+
+	relationship Harga_Komoditas
+		fromColumn: Harga.commodity_id
+		toColumn: Komoditas.commodity_id
+
+	relationship Nasional_Kalender
+		fromColumn: Nasional.Tanggal
+		toColumn: Kalender.Tanggal
+
+	relationship Nasional_Komoditas
+		fromColumn: Nasional.commodity_id
+		toColumn: Komoditas.commodity_id
+
+	relationship Kualitas_Kalender
+		fromColumn: Kualitas.Tanggal
+		toColumn: Kalender.Tanggal
+
+	relationship Kualitas_Komoditas
+		fromColumn: Kualitas.commodity_id
+		toColumn: Komoditas.commodity_id
+
+	relationship Harga_Provinsi
+		fromColumn: Harga.province_id
+		toColumn: Provinsi.province_id

@@ -175,3 +175,22 @@ def test_data_quality_warns_when_few_provinces_report(december, day, expected):
         (date(2026, 12, day),),
     )
     assert cursor.fetchone() == expected
+
+
+def details(conn):
+    cursor = conn.cursor(dictionary=True)
+    cursor.execute("SELECT * FROM v_price_detail ORDER BY date")
+    return cursor.fetchall()
+
+
+def test_price_detail_keeps_every_price(conn):
+    load(conn, FLAT)
+    rows = details(conn)
+    assert len(rows) == 80
+    assert (rows[0]["price"], rows[0]["change_pct"], rows[0]["status"]) == (10_000, None, "belum_bisa_dinilai")
+
+
+def test_price_detail_counts_each_event_once(conn):
+    days = load(conn, FLAT + [10_500] * 11 + [13_650])
+    starts = [row["date"] for row in details(conn) if row["is_event_start"]]
+    assert starts == [days[80], days[91]]

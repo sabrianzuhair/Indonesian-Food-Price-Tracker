@@ -318,7 +318,7 @@ FROM flagged f LEFT JOIN events e USING (date, province_id);
 
 - [ ] **Step 3:** 👤 Buat halaman 1 sesuai sketsa Spec bagian 8. Provinsi tanpa data harus abu-abu.
 - [ ] **Step 4:** 👤 Buat halaman 2: `Jumlah Kejadian` per bulan dan kategori.
-- [ ] **Step 5:** Cocokkan angka dashboard dengan SQL untuk 24 Desember 2026, cabai rawit merah: `Provinsi Melapor` 8/32, peringatan muncul, `Perubahan 7 Hari` −2,6%.
+- [ ] **Step 5:** Cocokkan angka dashboard dengan SQL untuk 24 Desember 2026, cabai rawit merah: `Provinsi Melapor` 8/34, peringatan muncul, `Perubahan 7 Hari` −2,6%.
 - [ ] **Step 6:** 👤 Ekspor sebagai template `pangan.pbit` dan simpan screenshot kedua halaman.
 - [ ] **Step 7:** Commit `feat: dashboard Power BI`.
 
