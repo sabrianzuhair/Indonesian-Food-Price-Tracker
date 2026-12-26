@@ -4,10 +4,8 @@ Pipeline yang mengumpulkan harga harian 21 komoditas pangan di 34 provinsi, mena
 
 **Python · MySQL · Power BI** — 1,66 juta harga, Maret 2017 – Desember 2026, dari [PIHPS Nasional, Bank Indonesia](https://www.bi.go.id/hargapangan).
 
-<!-- Setelah gambar disimpan di docs/images, hapus baris pembuka dan penutup komentar ini.
 ![Halaman Ringkasan: peta provinsi, tren harga, dan daftar lonjakan](docs/images/ringkasan.png)
 ![Halaman Pola Musiman: kejadian lonjakan per bulan dan tahun](docs/images/pola-musiman.png)
--->
 
 ## Masalahnya
 
