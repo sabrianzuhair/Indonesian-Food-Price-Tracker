@@ -1,0 +1,621 @@
+tanggal,komoditas,provinsi,harga,satuan,perubahan,status
+2025-11-03,Cabai Rawit Merah,Sumatera Utara,30250,kg,-0.0163,normal
+2025-11-03,Cabai Rawit Merah,Riau,44700,kg,-0.0251,normal
+2025-11-03,Cabai Rawit Merah,Jambi,39750,kg,0.0325,normal
+2025-11-03,Cabai Rawit Merah,Bengkulu,24950,kg,-0.0459,normal
+2025-11-03,Cabai Rawit Merah,Sumatera Selatan,39000,kg,-0.037,normal
+2025-11-03,Cabai Rawit Merah,Kepulauan Bangka Belitung,49500,kg,-0.1024,normal
+2025-11-03,Cabai Rawit Merah,Lampung,29650,kg,-0.0117,normal
+2025-11-03,Cabai Rawit Merah,Banten,38250,kg,0.0479,normal
+2025-11-03,Cabai Rawit Merah,Jawa Barat,39750,kg,0.0219,normal
+2025-11-03,Cabai Rawit Merah,DKI Jakarta,40850,kg,-0.111,normal
+2025-11-03,Cabai Rawit Merah,Jawa Tengah,26450,kg,0.0232,normal
+2025-11-03,Cabai Rawit Merah,DI Yogyakarta,31500,kg,0.1053,normal
+2025-11-03,Cabai Rawit Merah,Jawa Timur,21600,kg,-0.0137,normal
+2025-11-03,Cabai Rawit Merah,Bali,27250,kg,-0.0162,normal
+2025-11-03,Cabai Rawit Merah,Nusa Tenggara Barat,19750,kg,-0.1376,normal
+2025-11-03,Cabai Rawit Merah,Nusa Tenggara Timur,60900,kg,-0.0073,normal
+2025-11-03,Cabai Rawit Merah,Kalimantan Barat,40650,kg,0.1339,lonjakan
+2025-11-03,Cabai Rawit Merah,Kalimantan Selatan,26250,kg,-0.0995,normal
+2025-11-03,Cabai Rawit Merah,Kalimantan Tengah,38150,kg,0.0,normal
+2025-11-03,Cabai Rawit Merah,Kalimantan Timur,28750,kg,0.0305,normal
+2025-11-03,Cabai Rawit Merah,Kalimantan Utara,58150,kg,0.0689,normal
+2025-11-03,Cabai Rawit Merah,Gorontalo,25000,kg,-0.1896,normal
+2025-11-03,Cabai Rawit Merah,Sulawesi Selatan,21950,kg,-0.0373,normal
+2025-11-03,Cabai Rawit Merah,Sulawesi Tenggara,49400,kg,-0.01,normal
+2025-11-03,Cabai Rawit Merah,Sulawesi Tengah,33250,kg,-0.0607,normal
+2025-11-03,Cabai Rawit Merah,Sulawesi Utara,27400,kg,-0.047,normal
+2025-11-03,Cabai Rawit Merah,Sulawesi Barat,27900,kg,-0.1072,normal
+2025-11-03,Cabai Rawit Merah,Maluku,68750,kg,0.1,normal
+2025-11-03,Cabai Rawit Merah,Maluku Utara,100000,kg,0.0,normal
+2025-11-03,Cabai Rawit Merah,Papua,80400,kg,0.0177,normal
+2025-11-03,Cabai Rawit Merah,Papua Barat,60000,kg,-0.0204,normal
+2025-11-04,Cabai Rawit Merah,Sumatera Utara,30250,kg,-0.0082,normal
+2025-11-04,Cabai Rawit Merah,Riau,44150,kg,-0.0586,normal
+2025-11-04,Cabai Rawit Merah,Jambi,38150,kg,0.0242,normal
+2025-11-04,Cabai Rawit Merah,Bengkulu,25900,kg,0.055,normal
+2025-11-04,Cabai Rawit Merah,Sumatera Selatan,41650,kg,0.1287,normal
+2025-11-04,Cabai Rawit Merah,Kepulauan Bangka Belitung,49500,kg,-0.1024,normal
+2025-11-04,Cabai Rawit Merah,Lampung,29750,kg,0.0119,normal
+2025-11-04,Cabai Rawit Merah,Banten,40100,kg,0.1248,normal
+2025-11-04,Cabai Rawit Merah,Jawa Barat,39700,kg,0.0193,normal
+2025-11-04,Cabai Rawit Merah,DKI Jakarta,40850,kg,-0.111,normal
+2025-11-04,Cabai Rawit Merah,Jawa Tengah,26250,kg,0.0335,normal
+2025-11-04,Cabai Rawit Merah,DI Yogyakarta,30250,kg,0.0168,normal
+2025-11-04,Cabai Rawit Merah,Jawa Timur,21200,kg,-0.0047,normal
+2025-11-04,Cabai Rawit Merah,Bali,27300,kg,-0.025,normal
+2025-11-04,Cabai Rawit Merah,Nusa Tenggara Barat,20400,kg,-0.1092,normal
+2025-11-04,Cabai Rawit Merah,Nusa Tenggara Timur,61350,kg,0.0,normal
+2025-11-04,Cabai Rawit Merah,Kalimantan Barat,41100,kg,0.1827,lonjakan
+2025-11-04,Cabai Rawit Merah,Kalimantan Selatan,27500,kg,-0.0566,normal
+2025-11-04,Cabai Rawit Merah,Kalimantan Tengah,38150,kg,-0.0155,normal
+2025-11-04,Cabai Rawit Merah,Kalimantan Timur,28350,kg,-0.0274,normal
+2025-11-04,Cabai Rawit Merah,Kalimantan Utara,58150,kg,0.0819,normal
+2025-11-04,Cabai Rawit Merah,Gorontalo,26250,kg,-0.0455,normal
+2025-11-04,Cabai Rawit Merah,Sulawesi Selatan,21950,kg,-0.0373,normal
+2025-11-04,Cabai Rawit Merah,Sulawesi Tenggara,47000,kg,-0.0581,normal
+2025-11-04,Cabai Rawit Merah,Sulawesi Tengah,33250,kg,-0.0473,normal
+2025-11-04,Cabai Rawit Merah,Sulawesi Utara,27750,kg,-0.0561,normal
+2025-11-04,Cabai Rawit Merah,Sulawesi Barat,27900,kg,-0.1072,normal
+2025-11-04,Cabai Rawit Merah,Maluku,76250,kg,0.22,lonjakan
+2025-11-04,Cabai Rawit Merah,Maluku Utara,100000,kg,0.0,normal
+2025-11-04,Cabai Rawit Merah,Papua,82900,kg,0.0697,normal
+2025-11-04,Cabai Rawit Merah,Papua Barat,60000,kg,0.0213,normal
+2025-11-05,Cabai Rawit Merah,Sumatera Utara,30250,kg,-0.0082,normal
+2025-11-05,Cabai Rawit Merah,Riau,43950,kg,-0.0698,normal
+2025-11-05,Cabai Rawit Merah,Jambi,37900,kg,0.0174,normal
+2025-11-05,Cabai Rawit Merah,Bengkulu,25450,kg,0.0738,normal
+2025-11-05,Cabai Rawit Merah,Sumatera Selatan,41650,kg,0.0611,normal
+2025-11-05,Cabai Rawit Merah,Kepulauan Bangka Belitung,49150,kg,-0.0881,normal
+2025-11-05,Cabai Rawit Merah,Lampung,31000,kg,0.1012,normal
+2025-11-05,Cabai Rawit Merah,Banten,41500,kg,0.1641,normal
+2025-11-05,Cabai Rawit Merah,Jawa Barat,39400,kg,0.0116,normal
+2025-11-05,Cabai Rawit Merah,DKI Jakarta,40850,kg,-0.111,normal
+2025-11-05,Cabai Rawit Merah,Jawa Tengah,26750,kg,0.047,normal
+2025-11-05,Cabai Rawit Merah,DI Yogyakarta,29000,kg,-0.0252,normal
+2025-11-05,Cabai Rawit Merah,Jawa Timur,21450,kg,-0.0092,normal
+2025-11-05,Cabai Rawit Merah,Bali,27450,kg,-0.0214,normal
+2025-11-05,Cabai Rawit Merah,Nusa Tenggara Barat,21000,kg,-0.0728,normal
+2025-11-05,Cabai Rawit Merah,Nusa Tenggara Timur,61350,kg,0.0074,normal
+2025-11-05,Cabai Rawit Merah,Kalimantan Barat,41500,kg,0.1023,lonjakan
+2025-11-05,Cabai Rawit Merah,Kalimantan Selatan,30850,kg,0.0768,lonjakan
+2025-11-05,Cabai Rawit Merah,Kalimantan Tengah,38150,kg,-0.0155,normal
+2025-11-05,Cabai Rawit Merah,Kalimantan Timur,28350,kg,-0.0139,normal
+2025-11-05,Cabai Rawit Merah,Kalimantan Utara,60650,kg,0.1284,lonjakan
+2025-11-05,Cabai Rawit Merah,Gorontalo,30850,kg,0.1218,normal
+2025-11-05,Cabai Rawit Merah,Sulawesi Selatan,21950,kg,-0.0373,normal
+2025-11-05,Cabai Rawit Merah,Sulawesi Tenggara,48900,kg,-0.02,normal
+2025-11-05,Cabai Rawit Merah,Sulawesi Tengah,32500,kg,-0.0688,normal
+2025-11-05,Cabai Rawit Merah,Sulawesi Utara,28500,kg,0.0654,normal
+2025-11-05,Cabai Rawit Merah,Sulawesi Barat,27900,kg,-0.0574,normal
+2025-11-05,Cabai Rawit Merah,Maluku,73750,kg,0.18,lonjakan
+2025-11-05,Cabai Rawit Merah,Maluku Utara,100000,kg,0.0,normal
+2025-11-05,Cabai Rawit Merah,Papua,86400,kg,0.1368,lonjakan
+2025-11-05,Cabai Rawit Merah,Papua Barat,60000,kg,0.0213,normal
+2025-11-06,Cabai Rawit Merah,Sumatera Utara,30250,kg,0.0,normal
+2025-11-06,Cabai Rawit Merah,Riau,43950,kg,-0.0579,normal
+2025-11-06,Cabai Rawit Merah,Jambi,38000,kg,0.0093,normal
+2025-11-06,Cabai Rawit Merah,Bengkulu,25450,kg,0.0346,normal
+2025-11-06,Cabai Rawit Merah,Sumatera Selatan,41000,kg,-0.0061,normal
+2025-11-06,Cabai Rawit Merah,Kepulauan Bangka Belitung,47250,kg,-0.133,normal
+2025-11-06,Cabai Rawit Merah,Lampung,31000,kg,0.1012,normal
+2025-11-06,Cabai Rawit Merah,Banten,43250,kg,0.1412,normal
+2025-11-06,Cabai Rawit Merah,Jawa Barat,39850,kg,0.0218,normal
+2025-11-06,Cabai Rawit Merah,DKI Jakarta,40850,kg,-0.0922,normal
+2025-11-06,Cabai Rawit Merah,Jawa Tengah,27000,kg,0.0093,normal
+2025-11-06,Cabai Rawit Merah,DI Yogyakarta,30250,kg,0.0,normal
+2025-11-06,Cabai Rawit Merah,Jawa Timur,22450,kg,0.0346,normal
+2025-11-06,Cabai Rawit Merah,Bali,27550,kg,-0.0316,normal
+2025-11-06,Cabai Rawit Merah,Nusa Tenggara Barat,21000,kg,-0.0728,normal
+2025-11-06,Cabai Rawit Merah,Nusa Tenggara Timur,54150,kg,-0.1108,normal
+2025-11-06,Cabai Rawit Merah,Kalimantan Barat,41500,kg,0.0892,normal
+2025-11-06,Cabai Rawit Merah,Kalimantan Selatan,32100,kg,0.1526,lonjakan
+2025-11-06,Cabai Rawit Merah,Kalimantan Tengah,39400,kg,0.0168,normal
+2025-11-06,Cabai Rawit Merah,Kalimantan Timur,28350,kg,0.0161,normal
+2025-11-06,Cabai Rawit Merah,Kalimantan Utara,59400,kg,0.0111,normal
+2025-11-06,Cabai Rawit Merah,Gorontalo,31250,kg,0.1364,normal
+2025-11-06,Cabai Rawit Merah,Sulawesi Selatan,20200,kg,-0.114,normal
+2025-11-06,Cabai Rawit Merah,Sulawesi Tenggara,48900,kg,-0.02,normal
+2025-11-06,Cabai Rawit Merah,Sulawesi Tengah,34500,kg,0.0102,normal
+2025-11-06,Cabai Rawit Merah,Sulawesi Utara,30250,kg,0.0168,normal
+2025-11-06,Cabai Rawit Merah,Sulawesi Barat,27900,kg,-0.0574,normal
+2025-11-06,Cabai Rawit Merah,Maluku,82500,kg,0.32,lonjakan
+2025-11-06,Cabai Rawit Merah,Maluku Utara,100000,kg,0.0,normal
+2025-11-06,Cabai Rawit Merah,Papua,89000,kg,0.1749,lonjakan
+2025-11-06,Cabai Rawit Merah,Papua Barat,67500,kg,0.125,normal
+2025-11-07,Cabai Rawit Merah,Sumatera Utara,30750,kg,0.0284,normal
+2025-11-07,Cabai Rawit Merah,Riau,42900,kg,-0.0804,normal
+2025-11-07,Cabai Rawit Merah,Jambi,36400,kg,-0.0162,normal
+2025-11-07,Cabai Rawit Merah,Bengkulu,27450,kg,0.1414,lonjakan
+2025-11-07,Cabai Rawit Merah,Sumatera Selatan,41250,kg,0.0404,normal
+2025-11-07,Cabai Rawit Merah,Kepulauan Bangka Belitung,47250,kg,-0.133,normal
+2025-11-07,Cabai Rawit Merah,Lampung,31000,kg,0.0783,normal
+2025-11-07,Cabai Rawit Merah,Banten,44100,kg,0.1236,normal
+2025-11-07,Cabai Rawit Merah,Jawa Barat,38950,kg,-0.0076,normal
+2025-11-07,Cabai Rawit Merah,DKI Jakarta,41900,kg,-0.0689,normal
+2025-11-07,Cabai Rawit Merah,Jawa Tengah,26850,kg,0.0037,normal
+2025-11-07,Cabai Rawit Merah,DI Yogyakarta,30250,kg,0.0,normal
+2025-11-07,Cabai Rawit Merah,Jawa Timur,22500,kg,0.0441,normal
+2025-11-07,Cabai Rawit Merah,Bali,27550,kg,0.0,normal
+2025-11-07,Cabai Rawit Merah,Nusa Tenggara Barat,21000,kg,-0.0728,normal
+2025-11-07,Cabai Rawit Merah,Nusa Tenggara Timur,53700,kg,-0.1182,normal
+2025-11-07,Cabai Rawit Merah,Kalimantan Barat,41500,kg,0.0751,normal
+2025-11-07,Cabai Rawit Merah,Kalimantan Selatan,32100,kg,0.1526,lonjakan
+2025-11-07,Cabai Rawit Merah,Kalimantan Tengah,39400,kg,0.0168,normal
+2025-11-07,Cabai Rawit Merah,Kalimantan Timur,27750,kg,-0.075,normal
+2025-11-07,Cabai Rawit Merah,Kalimantan Utara,56900,kg,-0.0517,normal
+2025-11-07,Cabai Rawit Merah,Gorontalo,31250,kg,0.1531,normal
+2025-11-07,Cabai Rawit Merah,Sulawesi Selatan,20200,kg,-0.1042,normal
+2025-11-07,Cabai Rawit Merah,Sulawesi Tenggara,48900,kg,0.0031,normal
+2025-11-07,Cabai Rawit Merah,Sulawesi Tengah,34500,kg,0.0102,normal
+2025-11-07,Cabai Rawit Merah,Sulawesi Utara,29400,kg,0.073,normal
+2025-11-07,Cabai Rawit Merah,Sulawesi Barat,27900,kg,-0.0574,normal
+2025-11-07,Cabai Rawit Merah,Maluku,82500,kg,0.2941,lonjakan
+2025-11-07,Cabai Rawit Merah,Maluku Utara,100000,kg,0.0,normal
+2025-11-07,Cabai Rawit Merah,Papua,87500,kg,0.1364,lonjakan
+2025-11-07,Cabai Rawit Merah,Papua Barat,67500,kg,0.1489,lonjakan
+2025-11-10,Cabai Rawit Merah,Sumatera Utara,32250,kg,0.0661,normal
+2025-11-10,Cabai Rawit Merah,Riau,43950,kg,-0.0168,normal
+2025-11-10,Cabai Rawit Merah,Jambi,37500,kg,-0.0566,normal
+2025-11-10,Cabai Rawit Merah,Bengkulu,26200,kg,0.0501,normal
+2025-11-10,Cabai Rawit Merah,Sumatera Selatan,39500,kg,0.0128,normal
+2025-11-10,Cabai Rawit Merah,Kepulauan Bangka Belitung,49650,kg,0.003,normal
+2025-11-10,Cabai Rawit Merah,Lampung,29750,kg,0.0034,normal
+2025-11-10,Cabai Rawit Merah,Banten,40650,kg,0.0627,normal
+2025-11-10,Cabai Rawit Merah,Jawa Barat,39200,kg,-0.0138,normal
+2025-11-10,Cabai Rawit Merah,DKI Jakarta,41650,kg,0.0196,normal
+2025-11-10,Cabai Rawit Merah,Jawa Tengah,26800,kg,0.0132,normal
+2025-11-10,Cabai Rawit Merah,DI Yogyakarta,30250,kg,-0.0397,normal
+2025-11-10,Cabai Rawit Merah,Jawa Timur,22350,kg,0.0347,normal
+2025-11-10,Cabai Rawit Merah,Bali,26700,kg,-0.0202,normal
+2025-11-10,Cabai Rawit Merah,Nusa Tenggara Barat,20400,kg,0.0329,normal
+2025-11-10,Cabai Rawit Merah,Nusa Tenggara Timur,53700,kg,-0.1182,normal
+2025-11-10,Cabai Rawit Merah,Kalimantan Barat,40850,kg,0.0049,normal
+2025-11-10,Cabai Rawit Merah,Kalimantan Selatan,29850,kg,0.1371,lonjakan
+2025-11-10,Cabai Rawit Merah,Kalimantan Tengah,41250,kg,0.0813,normal
+2025-11-10,Cabai Rawit Merah,Kalimantan Timur,28850,kg,0.0035,normal
+2025-11-10,Cabai Rawit Merah,Kalimantan Utara,56900,kg,-0.0215,normal
+2025-11-10,Cabai Rawit Merah,Gorontalo,30450,kg,0.218,lonjakan
+2025-11-10,Cabai Rawit Merah,Sulawesi Selatan,20200,kg,-0.0797,normal
+2025-11-10,Cabai Rawit Merah,Sulawesi Tenggara,50150,kg,0.0152,normal
+2025-11-10,Cabai Rawit Merah,Sulawesi Tengah,35000,kg,0.0526,normal
+2025-11-10,Cabai Rawit Merah,Sulawesi Utara,27900,kg,0.0182,normal
+2025-11-10,Cabai Rawit Merah,Sulawesi Barat,29600,kg,0.0609,normal
+2025-11-10,Cabai Rawit Merah,Maluku,88750,kg,0.2909,lonjakan
+2025-11-10,Cabai Rawit Merah,Maluku Utara,100000,kg,0.0,normal
+2025-11-10,Cabai Rawit Merah,Papua,88750,kg,0.1039,normal
+2025-11-10,Cabai Rawit Merah,Papua Barat,71250,kg,0.1875,lonjakan
+2025-11-11,Cabai Rawit Merah,Sumatera Utara,31500,kg,0.0413,normal
+2025-11-11,Cabai Rawit Merah,Riau,43950,kg,-0.0045,normal
+2025-11-11,Cabai Rawit Merah,Jambi,38750,kg,0.0157,normal
+2025-11-11,Cabai Rawit Merah,Bengkulu,25600,kg,-0.0116,normal
+2025-11-11,Cabai Rawit Merah,Sumatera Selatan,39250,kg,-0.0576,normal
+2025-11-11,Cabai Rawit Merah,Kepulauan Bangka Belitung,48400,kg,-0.0222,normal
+2025-11-11,Cabai Rawit Merah,Lampung,29750,kg,0.0,normal
+2025-11-11,Cabai Rawit Merah,Banten,39000,kg,-0.0274,normal
+2025-11-11,Cabai Rawit Merah,Jawa Barat,39100,kg,-0.0151,normal
+2025-11-11,Cabai Rawit Merah,DKI Jakarta,41650,kg,0.0196,normal
+2025-11-11,Cabai Rawit Merah,Jawa Tengah,27100,kg,0.0324,normal
+2025-11-11,Cabai Rawit Merah,DI Yogyakarta,30250,kg,0.0,normal
+2025-11-11,Cabai Rawit Merah,Jawa Timur,23200,kg,0.0943,normal
+2025-11-11,Cabai Rawit Merah,Bali,26800,kg,-0.0183,normal
+2025-11-11,Cabai Rawit Merah,Nusa Tenggara Barat,20150,kg,-0.0123,normal
+2025-11-11,Cabai Rawit Merah,Nusa Tenggara Timur,52050,kg,-0.1516,normal
+2025-11-11,Cabai Rawit Merah,Kalimantan Barat,41250,kg,0.0036,normal
+2025-11-11,Cabai Rawit Merah,Kalimantan Selatan,31100,kg,0.1309,lonjakan
+2025-11-11,Cabai Rawit Merah,Kalimantan Tengah,41250,kg,0.0813,normal
+2025-11-11,Cabai Rawit Merah,Kalimantan Timur,28600,kg,0.0088,normal
+2025-11-11,Cabai Rawit Merah,Kalimantan Utara,56900,kg,-0.0215,normal
+2025-11-11,Cabai Rawit Merah,Gorontalo,30000,kg,0.1429,normal
+2025-11-11,Cabai Rawit Merah,Sulawesi Selatan,20950,kg,-0.0456,normal
+2025-11-11,Cabai Rawit Merah,Sulawesi Tenggara,50150,kg,0.067,lonjakan
+2025-11-11,Cabai Rawit Merah,Sulawesi Tengah,35650,kg,0.0722,normal
+2025-11-11,Cabai Rawit Merah,Sulawesi Utara,28000,kg,0.009,normal
+2025-11-11,Cabai Rawit Merah,Sulawesi Barat,29600,kg,0.0609,normal
+2025-11-11,Cabai Rawit Merah,Maluku,88750,kg,0.1639,lonjakan
+2025-11-11,Cabai Rawit Merah,Maluku Utara,100000,kg,0.0,normal
+2025-11-11,Cabai Rawit Merah,Papua,89750,kg,0.0826,normal
+2025-11-11,Cabai Rawit Merah,Papua Barat,70000,kg,0.1667,lonjakan
+2025-11-12,Cabai Rawit Merah,Sumatera Utara,31000,kg,0.0248,normal
+2025-11-12,Cabai Rawit Merah,Riau,43350,kg,-0.0137,normal
+2025-11-12,Cabai Rawit Merah,Jambi,38750,kg,0.0224,normal
+2025-11-12,Cabai Rawit Merah,Bengkulu,27350,kg,0.0747,normal
+2025-11-12,Cabai Rawit Merah,Sumatera Selatan,41000,kg,-0.0156,normal
+2025-11-12,Cabai Rawit Merah,Kepulauan Bangka Belitung,46650,kg,-0.0509,normal
+2025-11-12,Cabai Rawit Merah,Lampung,30400,kg,-0.0194,normal
+2025-11-12,Cabai Rawit Merah,Banten,39900,kg,-0.0386,normal
+2025-11-12,Cabai Rawit Merah,Jawa Barat,39500,kg,0.0025,normal
+2025-11-12,Cabai Rawit Merah,DKI Jakarta,41650,kg,0.0196,normal
+2025-11-12,Cabai Rawit Merah,Jawa Tengah,28150,kg,0.0523,normal
+2025-11-12,Cabai Rawit Merah,DI Yogyakarta,30250,kg,0.0431,normal
+2025-11-12,Cabai Rawit Merah,Jawa Timur,24300,kg,0.1329,normal
+2025-11-12,Cabai Rawit Merah,Bali,28400,kg,0.0346,normal
+2025-11-12,Cabai Rawit Merah,Nusa Tenggara Barat,19700,kg,-0.0619,normal
+2025-11-12,Cabai Rawit Merah,Nusa Tenggara Timur,50400,kg,-0.1785,normal
+2025-11-12,Cabai Rawit Merah,Kalimantan Barat,41500,kg,0.0,normal
+2025-11-12,Cabai Rawit Merah,Kalimantan Selatan,31600,kg,0.0243,normal
+2025-11-12,Cabai Rawit Merah,Kalimantan Tengah,40000,kg,0.0485,normal
+2025-11-12,Cabai Rawit Merah,Kalimantan Timur,29900,kg,0.0547,normal
+2025-11-12,Cabai Rawit Merah,Kalimantan Utara,56900,kg,-0.0618,normal
+2025-11-12,Cabai Rawit Merah,Gorontalo,30000,kg,-0.0276,normal
+2025-11-12,Cabai Rawit Merah,Sulawesi Selatan,22000,kg,0.0023,normal
+2025-11-12,Cabai Rawit Merah,Sulawesi Tenggara,49500,kg,0.0123,normal
+2025-11-12,Cabai Rawit Merah,Sulawesi Tengah,35650,kg,0.0969,normal
+2025-11-12,Cabai Rawit Merah,Sulawesi Utara,26500,kg,-0.0702,normal
+2025-11-12,Cabai Rawit Merah,Sulawesi Barat,28750,kg,0.0305,normal
+2025-11-12,Cabai Rawit Merah,Maluku,86250,kg,0.1695,lonjakan
+2025-11-12,Cabai Rawit Merah,Maluku Utara,100000,kg,0.0,normal
+2025-11-12,Cabai Rawit Merah,Papua,94250,kg,0.0909,normal
+2025-11-12,Cabai Rawit Merah,Papua Barat,67500,kg,0.125,normal
+2025-11-13,Cabai Rawit Merah,Sumatera Utara,31000,kg,0.0248,normal
+2025-11-13,Cabai Rawit Merah,Riau,42300,kg,-0.0375,normal
+2025-11-13,Cabai Rawit Merah,Jambi,37000,kg,-0.0263,normal
+2025-11-13,Cabai Rawit Merah,Bengkulu,29050,kg,0.1415,lonjakan
+2025-11-13,Cabai Rawit Merah,Sumatera Selatan,40900,kg,-0.0024,normal
+2025-11-13,Cabai Rawit Merah,Kepulauan Bangka Belitung,46000,kg,-0.0265,normal
+2025-11-13,Cabai Rawit Merah,Lampung,30400,kg,-0.0194,normal
+2025-11-13,Cabai Rawit Merah,Banten,42600,kg,-0.015,normal
+2025-11-13,Cabai Rawit Merah,Jawa Barat,39300,kg,-0.0138,normal
+2025-11-13,Cabai Rawit Merah,DKI Jakarta,42500,kg,0.0404,normal
+2025-11-13,Cabai Rawit Merah,Jawa Tengah,29550,kg,0.0944,normal
+2025-11-13,Cabai Rawit Merah,DI Yogyakarta,32000,kg,0.0579,normal
+2025-11-13,Cabai Rawit Merah,Jawa Timur,25350,kg,0.1292,normal
+2025-11-13,Cabai Rawit Merah,Bali,29150,kg,0.0581,normal
+2025-11-13,Cabai Rawit Merah,Nusa Tenggara Barat,19750,kg,-0.0595,normal
+2025-11-13,Cabai Rawit Merah,Nusa Tenggara Timur,50400,kg,-0.0693,normal
+2025-11-13,Cabai Rawit Merah,Kalimantan Barat,42500,kg,0.0241,normal
+2025-11-13,Cabai Rawit Merah,Kalimantan Selatan,31600,kg,-0.0156,normal
+2025-11-13,Cabai Rawit Merah,Kalimantan Tengah,41250,kg,0.047,normal
+2025-11-13,Cabai Rawit Merah,Kalimantan Timur,30000,kg,0.0582,normal
+2025-11-13,Cabai Rawit Merah,Kalimantan Utara,56900,kg,-0.0421,normal
+2025-11-13,Cabai Rawit Merah,Gorontalo,31250,kg,0.0,normal
+2025-11-13,Cabai Rawit Merah,Sulawesi Selatan,22100,kg,0.0941,normal
+2025-11-13,Cabai Rawit Merah,Sulawesi Tenggara,49500,kg,0.0123,normal
+2025-11-13,Cabai Rawit Merah,Sulawesi Tengah,35650,kg,0.0333,normal
+2025-11-13,Cabai Rawit Merah,Sulawesi Utara,28000,kg,-0.0744,normal
+2025-11-13,Cabai Rawit Merah,Sulawesi Barat,28750,kg,0.0305,normal
+2025-11-13,Cabai Rawit Merah,Maluku,86250,kg,0.0455,normal
+2025-11-13,Cabai Rawit Merah,Maluku Utara,100000,kg,0.0,normal
+2025-11-13,Cabai Rawit Merah,Papua,95250,kg,0.0702,normal
+2025-11-13,Cabai Rawit Merah,Papua Barat,67500,kg,0.0,normal
+2025-11-14,Cabai Rawit Merah,Sumatera Utara,31000,kg,0.0081,normal
+2025-11-14,Cabai Rawit Merah,Riau,42300,kg,-0.014,normal
+2025-11-14,Cabai Rawit Merah,Jambi,40750,kg,0.1195,normal
+2025-11-14,Cabai Rawit Merah,Bengkulu,26850,kg,-0.0219,normal
+2025-11-14,Cabai Rawit Merah,Sumatera Selatan,42500,kg,0.0303,normal
+2025-11-14,Cabai Rawit Merah,Kepulauan Bangka Belitung,45400,kg,-0.0392,normal
+2025-11-14,Cabai Rawit Merah,Lampung,30400,kg,-0.0194,normal
+2025-11-14,Cabai Rawit Merah,Banten,43150,kg,-0.0215,normal
+2025-11-14,Cabai Rawit Merah,Jawa Barat,39650,kg,0.018,normal
+2025-11-14,Cabai Rawit Merah,DKI Jakarta,42500,kg,0.0143,normal
+2025-11-14,Cabai Rawit Merah,Jawa Tengah,29650,kg,0.1043,normal
+2025-11-14,Cabai Rawit Merah,DI Yogyakarta,32500,kg,0.0744,normal
+2025-11-14,Cabai Rawit Merah,Jawa Timur,25750,kg,0.1444,normal
+2025-11-14,Cabai Rawit Merah,Bali,29000,kg,0.0526,normal
+2025-11-14,Cabai Rawit Merah,Nusa Tenggara Barat,19750,kg,-0.0595,normal
+2025-11-14,Cabai Rawit Merah,Nusa Tenggara Timur,47450,kg,-0.1164,normal
+2025-11-14,Cabai Rawit Merah,Kalimantan Barat,43000,kg,0.0361,normal
+2025-11-14,Cabai Rawit Merah,Kalimantan Selatan,34650,kg,0.0794,normal
+2025-11-14,Cabai Rawit Merah,Kalimantan Tengah,42500,kg,0.0787,normal
+2025-11-14,Cabai Rawit Merah,Kalimantan Timur,33350,kg,0.2018,lonjakan
+2025-11-14,Cabai Rawit Merah,Kalimantan Utara,55650,kg,-0.022,normal
+2025-11-14,Cabai Rawit Merah,Gorontalo,31250,kg,0.0,normal
+2025-11-14,Cabai Rawit Merah,Sulawesi Selatan,21850,kg,0.0817,normal
+2025-11-14,Cabai Rawit Merah,Sulawesi Tenggara,49500,kg,0.0123,normal
+2025-11-14,Cabai Rawit Merah,Sulawesi Tengah,35650,kg,0.0333,normal
+2025-11-14,Cabai Rawit Merah,Sulawesi Utara,28250,kg,-0.0391,normal
+2025-11-14,Cabai Rawit Merah,Sulawesi Barat,29750,kg,0.0663,lonjakan
+2025-11-14,Cabai Rawit Merah,Maluku,86250,kg,0.0455,normal
+2025-11-14,Cabai Rawit Merah,Maluku Utara,100000,kg,0.0,normal
+2025-11-14,Cabai Rawit Merah,Papua,95400,kg,0.0903,normal
+2025-11-14,Cabai Rawit Merah,Papua Barat,67500,kg,0.0,normal
+2025-11-17,Cabai Rawit Merah,Sumatera Utara,29500,kg,-0.0853,normal
+2025-11-17,Cabai Rawit Merah,Riau,43150,kg,-0.0182,normal
+2025-11-17,Cabai Rawit Merah,Jambi,50500,kg,0.3467,lonjakan
+2025-11-17,Cabai Rawit Merah,Bengkulu,27300,kg,0.042,normal
+2025-11-17,Cabai Rawit Merah,Sumatera Selatan,42000,kg,0.0633,normal
+2025-11-17,Cabai Rawit Merah,Kepulauan Bangka Belitung,48500,kg,-0.0232,normal
+2025-11-17,Cabai Rawit Merah,Lampung,32750,kg,0.1008,normal
+2025-11-17,Cabai Rawit Merah,Banten,47150,kg,0.1599,normal
+2025-11-17,Cabai Rawit Merah,Jawa Barat,40950,kg,0.0446,normal
+2025-11-17,Cabai Rawit Merah,DKI Jakarta,47500,kg,0.1405,lonjakan
+2025-11-17,Cabai Rawit Merah,Jawa Tengah,34950,kg,0.3041,lonjakan
+2025-11-17,Cabai Rawit Merah,DI Yogyakarta,35000,kg,0.157,normal
+2025-11-17,Cabai Rawit Merah,Jawa Timur,32300,kg,0.4452,lonjakan
+2025-11-17,Cabai Rawit Merah,Bali,46450,kg,0.7397,lonjakan
+2025-11-17,Cabai Rawit Merah,Nusa Tenggara Barat,22200,kg,0.0882,normal
+2025-11-17,Cabai Rawit Merah,Nusa Tenggara Timur,47450,kg,-0.1164,normal
+2025-11-17,Cabai Rawit Merah,Kalimantan Barat,45900,kg,0.1236,normal
+2025-11-17,Cabai Rawit Merah,Kalimantan Selatan,39150,kg,0.3116,lonjakan
+2025-11-17,Cabai Rawit Merah,Kalimantan Tengah,50650,kg,0.2279,lonjakan
+2025-11-17,Cabai Rawit Merah,Kalimantan Timur,34150,kg,0.1837,lonjakan
+2025-11-17,Cabai Rawit Merah,Kalimantan Utara,62500,kg,0.0984,normal
+2025-11-17,Cabai Rawit Merah,Gorontalo,32100,kg,0.0542,normal
+2025-11-17,Cabai Rawit Merah,Sulawesi Selatan,21750,kg,0.0767,normal
+2025-11-17,Cabai Rawit Merah,Sulawesi Tenggara,48900,kg,-0.0249,normal
+2025-11-17,Cabai Rawit Merah,Sulawesi Tengah,35650,kg,0.0186,normal
+2025-11-17,Cabai Rawit Merah,Sulawesi Utara,30650,kg,0.0986,normal
+2025-11-17,Cabai Rawit Merah,Sulawesi Barat,29750,kg,0.0051,normal
+2025-11-17,Cabai Rawit Merah,Maluku,90000,kg,0.0141,normal
+2025-11-17,Cabai Rawit Merah,Maluku Utara,100000,kg,0.0,normal
+2025-11-17,Cabai Rawit Merah,Papua,94400,kg,0.0637,normal
+2025-11-17,Cabai Rawit Merah,Papua Barat,67500,kg,-0.0526,normal
+2025-11-18,Cabai Rawit Merah,Sumatera Utara,29500,kg,-0.0635,normal
+2025-11-18,Cabai Rawit Merah,Riau,43350,kg,-0.0137,normal
+2025-11-18,Cabai Rawit Merah,Jambi,53500,kg,0.3806,lonjakan
+2025-11-18,Cabai Rawit Merah,Bengkulu,28000,kg,0.0938,normal
+2025-11-18,Cabai Rawit Merah,Sumatera Selatan,46500,kg,0.1847,lonjakan
+2025-11-18,Cabai Rawit Merah,Kepulauan Bangka Belitung,48500,kg,0.0021,normal
+2025-11-18,Cabai Rawit Merah,Lampung,35400,kg,0.1899,lonjakan
+2025-11-18,Cabai Rawit Merah,Banten,49100,kg,0.259,lonjakan
+2025-11-18,Cabai Rawit Merah,Jawa Barat,43700,kg,0.1176,lonjakan
+2025-11-18,Cabai Rawit Merah,DKI Jakarta,58550,kg,0.4058,lonjakan
+2025-11-18,Cabai Rawit Merah,Jawa Tengah,40650,kg,0.5,lonjakan
+2025-11-18,Cabai Rawit Merah,DI Yogyakarta,37500,kg,0.2397,lonjakan
+2025-11-18,Cabai Rawit Merah,Jawa Timur,38300,kg,0.6509,lonjakan
+2025-11-18,Cabai Rawit Merah,Bali,47000,kg,0.7537,lonjakan
+2025-11-18,Cabai Rawit Merah,Nusa Tenggara Barat,24400,kg,0.2109,lonjakan
+2025-11-18,Cabai Rawit Merah,Nusa Tenggara Timur,46650,kg,-0.1037,normal
+2025-11-18,Cabai Rawit Merah,Kalimantan Barat,48650,kg,0.1794,lonjakan
+2025-11-18,Cabai Rawit Merah,Kalimantan Selatan,40850,kg,0.3135,lonjakan
+2025-11-18,Cabai Rawit Merah,Kalimantan Tengah,54400,kg,0.3188,lonjakan
+2025-11-18,Cabai Rawit Merah,Kalimantan Timur,35000,kg,0.2238,lonjakan
+2025-11-18,Cabai Rawit Merah,Kalimantan Utara,65000,kg,0.1424,normal
+2025-11-18,Cabai Rawit Merah,Gorontalo,35000,kg,0.1667,normal
+2025-11-18,Cabai Rawit Merah,Sulawesi Selatan,21500,kg,0.0263,normal
+2025-11-18,Cabai Rawit Merah,Sulawesi Tenggara,49500,kg,-0.013,normal
+2025-11-18,Cabai Rawit Merah,Sulawesi Tengah,35650,kg,0.0,normal
+2025-11-18,Cabai Rawit Merah,Sulawesi Utara,31750,kg,0.1339,normal
+2025-11-18,Cabai Rawit Merah,Sulawesi Barat,29750,kg,0.0051,normal
+2025-11-18,Cabai Rawit Merah,Maluku,90000,kg,0.0141,normal
+2025-11-18,Cabai Rawit Merah,Maluku Utara,100000,kg,0.0,normal
+2025-11-18,Cabai Rawit Merah,Papua,91900,kg,0.024,normal
+2025-11-18,Cabai Rawit Merah,Papua Barat,67500,kg,-0.0357,normal
+2025-11-19,Cabai Rawit Merah,Sumatera Utara,29000,kg,-0.0645,normal
+2025-11-19,Cabai Rawit Merah,Riau,43750,kg,0.0092,normal
+2025-11-19,Cabai Rawit Merah,Jambi,52500,kg,0.3548,lonjakan
+2025-11-19,Cabai Rawit Merah,Bengkulu,28900,kg,0.0567,normal
+2025-11-19,Cabai Rawit Merah,Sumatera Selatan,46750,kg,0.1402,normal
+2025-11-19,Cabai Rawit Merah,Kepulauan Bangka Belitung,48500,kg,0.0397,normal
+2025-11-19,Cabai Rawit Merah,Lampung,41750,kg,0.3734,lonjakan
+2025-11-19,Cabai Rawit Merah,Banten,51600,kg,0.2932,lonjakan
+2025-11-19,Cabai Rawit Merah,Jawa Barat,48900,kg,0.238,lonjakan
+2025-11-19,Cabai Rawit Merah,DKI Jakarta,61250,kg,0.4706,lonjakan
+2025-11-19,Cabai Rawit Merah,Jawa Tengah,43900,kg,0.5595,lonjakan
+2025-11-19,Cabai Rawit Merah,DI Yogyakarta,40000,kg,0.3223,lonjakan
+2025-11-19,Cabai Rawit Merah,Jawa Timur,40000,kg,0.6461,lonjakan
+2025-11-19,Cabai Rawit Merah,Bali,47000,kg,0.6549,lonjakan
+2025-11-19,Cabai Rawit Merah,Nusa Tenggara Barat,26400,kg,0.3401,lonjakan
+2025-11-19,Cabai Rawit Merah,Nusa Tenggara Timur,46650,kg,-0.0744,normal
+2025-11-19,Cabai Rawit Merah,Kalimantan Barat,49150,kg,0.1843,lonjakan
+2025-11-19,Cabai Rawit Merah,Kalimantan Selatan,40850,kg,0.2927,lonjakan
+2025-11-19,Cabai Rawit Merah,Kalimantan Tengah,55650,kg,0.3913,lonjakan
+2025-11-19,Cabai Rawit Merah,Kalimantan Timur,38600,kg,0.291,lonjakan
+2025-11-19,Cabai Rawit Merah,Kalimantan Utara,70000,kg,0.2302,lonjakan
+2025-11-19,Cabai Rawit Merah,Gorontalo,37950,kg,0.265,lonjakan
+2025-11-19,Cabai Rawit Merah,Sulawesi Selatan,21650,kg,-0.0159,normal
+2025-11-19,Cabai Rawit Merah,Sulawesi Tenggara,50750,kg,0.0253,normal
+2025-11-19,Cabai Rawit Merah,Sulawesi Tengah,36250,kg,0.0168,normal
+2025-11-19,Cabai Rawit Merah,Sulawesi Utara,32150,kg,0.2132,normal
+2025-11-19,Cabai Rawit Merah,Sulawesi Barat,29750,kg,0.0348,normal
+2025-11-19,Cabai Rawit Merah,Maluku,92500,kg,0.0725,normal
+2025-11-19,Cabai Rawit Merah,Maluku Utara,100000,kg,0.0,normal
+2025-11-19,Cabai Rawit Merah,Papua,92900,kg,-0.0143,normal
+2025-11-19,Cabai Rawit Merah,Papua Barat,80000,kg,0.1852,lonjakan
+2025-11-20,Cabai Rawit Merah,Sumatera Utara,29650,kg,-0.0435,normal
+2025-11-20,Cabai Rawit Merah,Riau,43350,kg,0.0248,normal
+2025-11-20,Cabai Rawit Merah,Jambi,53000,kg,0.4324,lonjakan
+2025-11-20,Cabai Rawit Merah,Bengkulu,29650,kg,0.0207,normal
+2025-11-20,Cabai Rawit Merah,Sumatera Selatan,46750,kg,0.143,normal
+2025-11-20,Cabai Rawit Merah,Kepulauan Bangka Belitung,52250,kg,0.1359,normal
+2025-11-20,Cabai Rawit Merah,Lampung,42750,kg,0.4062,lonjakan
+2025-11-20,Cabai Rawit Merah,Banten,53250,kg,0.25,lonjakan
+2025-11-20,Cabai Rawit Merah,Jawa Barat,50350,kg,0.2812,lonjakan
+2025-11-20,Cabai Rawit Merah,DKI Jakarta,61250,kg,0.4412,lonjakan
+2025-11-20,Cabai Rawit Merah,Jawa Tengah,43200,kg,0.4619,lonjakan
+2025-11-20,Cabai Rawit Merah,DI Yogyakarta,38750,kg,0.2109,normal
+2025-11-20,Cabai Rawit Merah,Jawa Timur,38000,kg,0.499,lonjakan
+2025-11-20,Cabai Rawit Merah,Bali,44950,kg,0.542,lonjakan
+2025-11-20,Cabai Rawit Merah,Nusa Tenggara Barat,25750,kg,0.3038,lonjakan
+2025-11-20,Cabai Rawit Merah,Nusa Tenggara Timur,45800,kg,-0.0913,normal
+2025-11-20,Cabai Rawit Merah,Kalimantan Barat,49600,kg,0.1671,lonjakan
+2025-11-20,Cabai Rawit Merah,Kalimantan Selatan,41650,kg,0.318,lonjakan
+2025-11-20,Cabai Rawit Merah,Kalimantan Tengah,57500,kg,0.3939,lonjakan
+2025-11-20,Cabai Rawit Merah,Kalimantan Timur,38850,kg,0.295,lonjakan
+2025-11-20,Cabai Rawit Merah,Kalimantan Utara,68750,kg,0.2083,lonjakan
+2025-11-20,Cabai Rawit Merah,Gorontalo,39600,kg,0.2672,lonjakan
+2025-11-20,Cabai Rawit Merah,Sulawesi Selatan,21550,kg,-0.0249,normal
+2025-11-20,Cabai Rawit Merah,Sulawesi Tenggara,50750,kg,0.0253,normal
+2025-11-20,Cabai Rawit Merah,Sulawesi Tengah,36900,kg,0.0351,normal
+2025-11-20,Cabai Rawit Merah,Sulawesi Utara,32250,kg,0.1518,normal
+2025-11-20,Cabai Rawit Merah,Sulawesi Barat,29350,kg,0.0209,normal
+2025-11-20,Cabai Rawit Merah,Maluku,93750,kg,0.087,normal
+2025-11-20,Cabai Rawit Merah,Maluku Utara,100000,kg,0.0,normal
+2025-11-20,Cabai Rawit Merah,Papua,91900,kg,-0.0352,normal
+2025-11-20,Cabai Rawit Merah,Papua Barat,77500,kg,0.1481,normal
+2025-11-21,Cabai Rawit Merah,Sumatera Utara,29650,kg,-0.0435,normal
+2025-11-21,Cabai Rawit Merah,Riau,45000,kg,0.0638,normal
+2025-11-21,Cabai Rawit Merah,Jambi,50750,kg,0.2454,lonjakan
+2025-11-21,Cabai Rawit Merah,Bengkulu,30550,kg,0.1378,normal
+2025-11-21,Cabai Rawit Merah,Sumatera Selatan,48500,kg,0.1412,normal
+2025-11-21,Cabai Rawit Merah,Kepulauan Bangka Belitung,53150,kg,0.1707,normal
+2025-11-21,Cabai Rawit Merah,Lampung,40250,kg,0.324,lonjakan
+2025-11-21,Cabai Rawit Merah,Banten,51150,kg,0.1854,normal
+2025-11-21,Cabai Rawit Merah,Jawa Barat,52000,kg,0.3115,lonjakan
+2025-11-21,Cabai Rawit Merah,DKI Jakarta,61250,kg,0.4412,lonjakan
+2025-11-21,Cabai Rawit Merah,Jawa Tengah,42550,kg,0.4351,lonjakan
+2025-11-21,Cabai Rawit Merah,DI Yogyakarta,40000,kg,0.2308,lonjakan
+2025-11-21,Cabai Rawit Merah,Jawa Timur,36450,kg,0.4155,lonjakan
+2025-11-21,Cabai Rawit Merah,Bali,45250,kg,0.5603,lonjakan
+2025-11-21,Cabai Rawit Merah,Nusa Tenggara Barat,25750,kg,0.3038,lonjakan
+2025-11-21,Cabai Rawit Merah,Nusa Tenggara Timur,45800,kg,-0.0348,normal
+2025-11-21,Cabai Rawit Merah,Kalimantan Barat,49900,kg,0.1605,lonjakan
+2025-11-21,Cabai Rawit Merah,Kalimantan Selatan,43350,kg,0.2511,lonjakan
+2025-11-21,Cabai Rawit Merah,Kalimantan Tengah,60650,kg,0.4271,lonjakan
+2025-11-21,Cabai Rawit Merah,Kalimantan Timur,39650,kg,0.1889,lonjakan
+2025-11-21,Cabai Rawit Merah,Kalimantan Utara,71900,kg,0.292,lonjakan
+2025-11-21,Cabai Rawit Merah,Gorontalo,38700,kg,0.2384,lonjakan
+2025-11-21,Cabai Rawit Merah,Sulawesi Selatan,21900,kg,0.0023,normal
+2025-11-21,Cabai Rawit Merah,Sulawesi Tenggara,50000,kg,0.0101,normal
+2025-11-21,Cabai Rawit Merah,Sulawesi Tengah,36900,kg,0.0351,normal
+2025-11-21,Cabai Rawit Merah,Sulawesi Utara,31900,kg,0.1292,normal
+2025-11-21,Cabai Rawit Merah,Sulawesi Barat,30150,kg,0.0134,normal
+2025-11-21,Cabai Rawit Merah,Maluku,90000,kg,0.0435,normal
+2025-11-21,Cabai Rawit Merah,Maluku Utara,100000,kg,0.0,normal
+2025-11-21,Cabai Rawit Merah,Papua,91400,kg,-0.0419,normal
+2025-11-21,Cabai Rawit Merah,Papua Barat,82500,kg,0.2222,lonjakan
+2025-11-24,Cabai Rawit Merah,Sumatera Utara,37650,kg,0.2763,lonjakan
+2025-11-24,Cabai Rawit Merah,Riau,46400,kg,0.0753,normal
+2025-11-24,Cabai Rawit Merah,Jambi,51400,kg,0.0178,normal
+2025-11-24,Cabai Rawit Merah,Bengkulu,31450,kg,0.152,lonjakan
+2025-11-24,Cabai Rawit Merah,Sumatera Selatan,49000,kg,0.1667,lonjakan
+2025-11-24,Cabai Rawit Merah,Kepulauan Bangka Belitung,53500,kg,0.1031,normal
+2025-11-24,Cabai Rawit Merah,Lampung,40150,kg,0.226,lonjakan
+2025-11-24,Cabai Rawit Merah,Banten,57850,kg,0.2269,lonjakan
+2025-11-24,Cabai Rawit Merah,Jawa Barat,53600,kg,0.3089,lonjakan
+2025-11-24,Cabai Rawit Merah,DKI Jakarta,62900,kg,0.3242,lonjakan
+2025-11-24,Cabai Rawit Merah,Jawa Tengah,46150,kg,0.3205,lonjakan
+2025-11-24,Cabai Rawit Merah,DI Yogyakarta,45000,kg,0.2857,lonjakan
+2025-11-24,Cabai Rawit Merah,Jawa Timur,40850,kg,0.2647,lonjakan
+2025-11-24,Cabai Rawit Merah,Bali,41050,kg,-0.1163,normal
+2025-11-24,Cabai Rawit Merah,Nusa Tenggara Barat,27500,kg,0.2387,lonjakan
+2025-11-24,Cabai Rawit Merah,Nusa Tenggara Timur,45800,kg,-0.0348,normal
+2025-11-24,Cabai Rawit Merah,Kalimantan Barat,50450,kg,0.0991,normal
+2025-11-24,Cabai Rawit Merah,Kalimantan Selatan,46650,kg,0.1916,lonjakan
+2025-11-24,Cabai Rawit Merah,Kalimantan Tengah,61250,kg,0.2093,lonjakan
+2025-11-24,Cabai Rawit Merah,Kalimantan Timur,43000,kg,0.2592,lonjakan
+2025-11-24,Cabai Rawit Merah,Kalimantan Utara,75000,kg,0.2,lonjakan
+2025-11-24,Cabai Rawit Merah,Gorontalo,40000,kg,0.2461,lonjakan
+2025-11-24,Cabai Rawit Merah,Sulawesi Selatan,24900,kg,0.1448,lonjakan
+2025-11-24,Cabai Rawit Merah,Sulawesi Tenggara,51250,kg,0.0481,normal
+2025-11-24,Cabai Rawit Merah,Sulawesi Tengah,46900,kg,0.3156,lonjakan
+2025-11-24,Cabai Rawit Merah,Sulawesi Utara,34750,kg,0.1338,normal
+2025-11-24,Cabai Rawit Merah,Sulawesi Barat,30600,kg,0.0286,normal
+2025-11-24,Cabai Rawit Merah,Maluku,73750,kg,-0.1806,normal
+2025-11-24,Cabai Rawit Merah,Maluku Utara,75000,kg,-0.25,normal
+2025-11-24,Cabai Rawit Merah,Papua,97900,kg,0.0371,normal
+2025-11-24,Cabai Rawit Merah,Papua Barat,86250,kg,0.2778,lonjakan
+2025-11-25,Cabai Rawit Merah,Sumatera Utara,37000,kg,0.2542,lonjakan
+2025-11-25,Cabai Rawit Merah,Riau,46150,kg,0.0646,normal
+2025-11-25,Cabai Rawit Merah,Jambi,55900,kg,0.0449,normal
+2025-11-25,Cabai Rawit Merah,Bengkulu,32400,kg,0.1571,lonjakan
+2025-11-25,Cabai Rawit Merah,Sumatera Selatan,46500,kg,0.0,normal
+2025-11-25,Cabai Rawit Merah,Kepulauan Bangka Belitung,53500,kg,0.1031,normal
+2025-11-25,Cabai Rawit Merah,Lampung,41250,kg,0.1653,normal
+2025-11-25,Cabai Rawit Merah,Banten,55350,kg,0.1273,normal
+2025-11-25,Cabai Rawit Merah,Jawa Barat,54400,kg,0.2449,lonjakan
+2025-11-25,Cabai Rawit Merah,DKI Jakarta,62900,kg,0.0743,normal
+2025-11-25,Cabai Rawit Merah,Jawa Tengah,46650,kg,0.1476,normal
+2025-11-25,Cabai Rawit Merah,DI Yogyakarta,45000,kg,0.2,normal
+2025-11-25,Cabai Rawit Merah,Jawa Timur,40850,kg,0.0666,normal
+2025-11-25,Cabai Rawit Merah,Bali,41000,kg,-0.1277,normal
+2025-11-25,Cabai Rawit Merah,Nusa Tenggara Barat,28150,kg,0.1537,lonjakan
+2025-11-25,Cabai Rawit Merah,Nusa Tenggara Timur,46650,kg,0.0,normal
+2025-11-25,Cabai Rawit Merah,Kalimantan Barat,54400,kg,0.1182,normal
+2025-11-25,Cabai Rawit Merah,Kalimantan Selatan,46650,kg,0.142,normal
+2025-11-25,Cabai Rawit Merah,Kalimantan Tengah,67500,kg,0.2408,lonjakan
+2025-11-25,Cabai Rawit Merah,Kalimantan Timur,43400,kg,0.24,lonjakan
+2025-11-25,Cabai Rawit Merah,Kalimantan Utara,75000,kg,0.1538,lonjakan
+2025-11-25,Cabai Rawit Merah,Gorontalo,39200,kg,0.12,normal
+2025-11-25,Cabai Rawit Merah,Sulawesi Selatan,25650,kg,0.193,lonjakan
+2025-11-25,Cabai Rawit Merah,Sulawesi Tenggara,53150,kg,0.0737,lonjakan
+2025-11-25,Cabai Rawit Merah,Sulawesi Tengah,46900,kg,0.3156,lonjakan
+2025-11-25,Cabai Rawit Merah,Sulawesi Utara,36400,kg,0.1465,normal
+2025-11-25,Cabai Rawit Merah,Sulawesi Barat,30600,kg,0.0286,normal
+2025-11-25,Cabai Rawit Merah,Maluku,73750,kg,-0.1806,normal
+2025-11-25,Cabai Rawit Merah,Maluku Utara,75000,kg,-0.25,normal
+2025-11-25,Cabai Rawit Merah,Papua,97400,kg,0.0598,normal
+2025-11-25,Cabai Rawit Merah,Papua Barat,86250,kg,0.2778,lonjakan
+2025-11-26,Cabai Rawit Merah,Sumatera Utara,43150,kg,0.4879,lonjakan
+2025-11-26,Cabai Rawit Merah,Riau,45150,kg,0.032,normal
+2025-11-26,Cabai Rawit Merah,Jambi,55250,kg,0.0524,normal
+2025-11-26,Cabai Rawit Merah,Bengkulu,32550,kg,0.1263,normal
+2025-11-26,Cabai Rawit Merah,Sumatera Selatan,49750,kg,0.0642,normal
+2025-11-26,Cabai Rawit Merah,Kepulauan Bangka Belitung,53750,kg,0.1082,normal
+2025-11-26,Cabai Rawit Merah,Lampung,42500,kg,0.018,normal
+2025-11-26,Cabai Rawit Merah,Banten,55350,kg,0.0727,normal
+2025-11-26,Cabai Rawit Merah,Jawa Barat,54750,kg,0.1196,lonjakan
+2025-11-26,Cabai Rawit Merah,DKI Jakarta,62100,kg,0.0139,normal
+2025-11-26,Cabai Rawit Merah,Jawa Tengah,47250,kg,0.0763,normal
+2025-11-26,Cabai Rawit Merah,DI Yogyakarta,45000,kg,0.125,normal
+2025-11-26,Cabai Rawit Merah,Jawa Timur,41050,kg,0.0263,normal
+2025-11-26,Cabai Rawit Merah,Bali,43300,kg,-0.0787,normal
+2025-11-26,Cabai Rawit Merah,Nusa Tenggara Barat,27800,kg,0.053,normal
+2025-11-26,Cabai Rawit Merah,Nusa Tenggara Timur,46650,kg,0.0,normal
+2025-11-26,Cabai Rawit Merah,Kalimantan Barat,56050,kg,0.1404,normal
+2025-11-26,Cabai Rawit Merah,Kalimantan Selatan,47100,kg,0.153,normal
+2025-11-26,Cabai Rawit Merah,Kalimantan Tengah,70000,kg,0.2579,lonjakan
+2025-11-26,Cabai Rawit Merah,Kalimantan Timur,43850,kg,0.136,normal
+2025-11-26,Cabai Rawit Merah,Kalimantan Utara,75000,kg,0.0714,normal
+2025-11-26,Cabai Rawit Merah,Gorontalo,38750,kg,0.0211,normal
+2025-11-26,Cabai Rawit Merah,Sulawesi Selatan,27250,kg,0.2587,lonjakan
+2025-11-26,Cabai Rawit Merah,Sulawesi Tenggara,53150,kg,0.0473,normal
+2025-11-26,Cabai Rawit Merah,Sulawesi Tengah,45650,kg,0.2593,lonjakan
+2025-11-26,Cabai Rawit Merah,Sulawesi Utara,37150,kg,0.1555,normal
+2025-11-26,Cabai Rawit Merah,Sulawesi Barat,30400,kg,0.0218,normal
+2025-11-26,Cabai Rawit Merah,Maluku,82500,kg,-0.1081,normal
+2025-11-26,Cabai Rawit Merah,Maluku Utara,75000,kg,-0.25,normal
+2025-11-26,Cabai Rawit Merah,Papua,97000,kg,0.0441,normal
+2025-11-26,Cabai Rawit Merah,Papua Barat,86250,kg,0.0781,normal
+2025-11-27,Cabai Rawit Merah,Sumatera Utara,42500,kg,0.4334,lonjakan
+2025-11-27,Cabai Rawit Merah,Riau,51000,kg,0.1765,lonjakan
+2025-11-27,Cabai Rawit Merah,Jambi,56000,kg,0.0566,normal
+2025-11-27,Cabai Rawit Merah,Bengkulu,31350,kg,0.0573,normal
+2025-11-27,Cabai Rawit Merah,Sumatera Selatan,49000,kg,0.0481,normal
+2025-11-27,Cabai Rawit Merah,Kepulauan Bangka Belitung,55000,kg,0.0526,normal
+2025-11-27,Cabai Rawit Merah,Lampung,43750,kg,0.0234,normal
+2025-11-27,Cabai Rawit Merah,Banten,54000,kg,0.0141,normal
+2025-11-27,Cabai Rawit Merah,Jawa Barat,55000,kg,0.0924,normal
+2025-11-27,Cabai Rawit Merah,DKI Jakarta,59600,kg,-0.0269,normal
+2025-11-27,Cabai Rawit Merah,Jawa Tengah,47750,kg,0.1053,normal
+2025-11-27,Cabai Rawit Merah,DI Yogyakarta,47500,kg,0.2258,normal
+2025-11-27,Cabai Rawit Merah,Jawa Timur,43650,kg,0.1487,normal
+2025-11-27,Cabai Rawit Merah,Bali,44500,kg,-0.01,normal
+2025-11-27,Cabai Rawit Merah,Nusa Tenggara Barat,28050,kg,0.0893,normal
+2025-11-27,Cabai Rawit Merah,Nusa Tenggara Timur,47050,kg,0.0273,normal
+2025-11-27,Cabai Rawit Merah,Kalimantan Barat,57600,kg,0.1613,normal
+2025-11-27,Cabai Rawit Merah,Kalimantan Selatan,52900,kg,0.2701,lonjakan
+2025-11-27,Cabai Rawit Merah,Kalimantan Tengah,70000,kg,0.2174,normal
+2025-11-27,Cabai Rawit Merah,Kalimantan Timur,43350,kg,0.1158,normal
+2025-11-27,Cabai Rawit Merah,Kalimantan Utara,71250,kg,0.0364,normal
+2025-11-27,Cabai Rawit Merah,Gorontalo,40450,kg,0.0215,normal
+2025-11-27,Cabai Rawit Merah,Sulawesi Selatan,28000,kg,0.2993,lonjakan
+2025-11-27,Cabai Rawit Merah,Sulawesi Tenggara,53750,kg,0.0591,normal
+2025-11-27,Cabai Rawit Merah,Sulawesi Tengah,45650,kg,0.2371,lonjakan
+2025-11-27,Cabai Rawit Merah,Sulawesi Utara,34150,kg,0.0589,normal
+2025-11-27,Cabai Rawit Merah,Sulawesi Barat,30400,kg,0.0358,normal
+2025-11-27,Cabai Rawit Merah,Maluku,82500,kg,-0.12,normal
+2025-11-27,Cabai Rawit Merah,Maluku Utara,75000,kg,-0.25,normal
+2025-11-27,Cabai Rawit Merah,Papua,96250,kg,0.0473,normal
+2025-11-27,Cabai Rawit Merah,Papua Barat,87500,kg,0.129,normal
+2025-11-28,Cabai Rawit Merah,Sumatera Utara,43650,kg,0.4722,lonjakan
+2025-11-28,Cabai Rawit Merah,Riau,93350,kg,1.0744,lonjakan
+2025-11-28,Cabai Rawit Merah,Jambi,58150,kg,0.1458,normal
+2025-11-28,Cabai Rawit Merah,Bengkulu,31350,kg,0.0262,normal
+2025-11-28,Cabai Rawit Merah,Sumatera Selatan,52000,kg,0.0722,normal
+2025-11-28,Cabai Rawit Merah,Kepulauan Bangka Belitung,56250,kg,0.0583,normal
+2025-11-28,Cabai Rawit Merah,Lampung,46900,kg,0.1652,normal
+2025-11-28,Cabai Rawit Merah,Banten,58900,kg,0.1515,normal
+2025-11-28,Cabai Rawit Merah,Jawa Barat,56250,kg,0.0817,normal
+2025-11-28,Cabai Rawit Merah,DKI Jakarta,60400,kg,-0.0139,normal
+2025-11-28,Cabai Rawit Merah,Jawa Tengah,49800,kg,0.1704,normal
+2025-11-28,Cabai Rawit Merah,DI Yogyakarta,49250,kg,0.2312,normal
+2025-11-28,Cabai Rawit Merah,Jawa Timur,48300,kg,0.3251,normal
+2025-11-28,Cabai Rawit Merah,Bali,44900,kg,-0.0077,normal
+2025-11-28,Cabai Rawit Merah,Nusa Tenggara Barat,29650,kg,0.1515,normal
+2025-11-28,Cabai Rawit Merah,Nusa Tenggara Timur,47050,kg,0.0273,normal
+2025-11-28,Cabai Rawit Merah,Kalimantan Barat,61100,kg,0.2244,lonjakan
+2025-11-28,Cabai Rawit Merah,Kalimantan Selatan,54600,kg,0.2595,lonjakan
+2025-11-28,Cabai Rawit Merah,Kalimantan Tengah,75000,kg,0.2366,normal
+2025-11-28,Cabai Rawit Merah,Kalimantan Timur,43500,kg,0.0971,normal
+2025-11-28,Cabai Rawit Merah,Kalimantan Utara,66900,kg,-0.0695,normal
+2025-11-28,Cabai Rawit Merah,Gorontalo,40450,kg,0.0452,normal
+2025-11-28,Cabai Rawit Merah,Sulawesi Selatan,29000,kg,0.3242,lonjakan
+2025-11-28,Cabai Rawit Merah,Sulawesi Tenggara,53750,kg,0.075,lonjakan
+2025-11-28,Cabai Rawit Merah,Sulawesi Tengah,45650,kg,0.2371,lonjakan
+2025-11-28,Cabai Rawit Merah,Sulawesi Utara,35000,kg,0.0972,normal
+2025-11-28,Cabai Rawit Merah,Sulawesi Barat,30400,kg,0.0083,normal
+2025-11-28,Cabai Rawit Merah,Maluku,85000,kg,-0.0556,normal
+2025-11-28,Cabai Rawit Merah,Maluku Utara,75000,kg,-0.25,normal
+2025-11-28,Cabai Rawit Merah,Papua,96000,kg,0.0503,normal
+2025-11-28,Cabai Rawit Merah,Papua Barat,95000,kg,0.1515,normal
