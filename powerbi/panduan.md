@@ -14,9 +14,15 @@ Tabel, relasi, dan rumus sudah disiapkan di `model.tmdl`. Anda cukup menempelnya
 6. Jika diminta login ODBC, pilih **Default or Custom**, isi kotak *connection string properties* dengan `Uid=root`, lalu **Connect**. Jika MySQL Anda memakai password, pilih tab **Database** dan isi di sana.
 7. Jika muncul persetujuan *Native Database Query*, klik **Run**. Isinya hanya perintah `SELECT`.
 
+Jika muncul error:
+- **Can't connect to MySQL server (10061):** MySQL mati. Nyalakan di Laragon, lalu Refresh lagi.
+- **A cyclic reference was encountered:** di **Options → Current file → Data Load**, pilih **One (disable parallel loading)**, lalu Refresh lagi. Jika belum berhasil, buka **Transform data**, klik tiap tabel, setujui query-nya, lalu **Close & Apply**.
+
 Pemuatan pertama membaca 1,66 juta baris, jadi butuh beberapa menit. Simpan sebagai `powerbi/pangan.pbix`. File ini tidak ikut terunggah ke GitHub.
 
 ## 2. Halaman "Ringkasan"
+
+Pakai **Slicer** biasa, yaitu ikon corong tanpa petir.
 
 ```
 [Komoditas ▼]        [Provinsi ▼]        [Tanggal ├────┤]
@@ -38,12 +44,14 @@ Pemuatan pertama membaca 1,66 juta baris, jadi butuh beberapa menit. Simpan seba
 | Table | `Harga[Tanggal]`, `Provinsi[Provinsi]`, `Komoditas[Komoditas]`, `Harga[Perubahan]` | Filter visual `Awal Kejadian` = 1, urutkan tanggal terbaru |
 
 **Peta**
-- **Map settings → Map type: Custom map**, lalu pilih `peta_provinsi.topojson`.
+- **Map settings → Map type: Custom map**, lalu **Browse** dan pilih `peta_provinsi.json`.
+- Ubah **Projection** dari Albers USA ke **Mercator**.
 - Warna: turun `#2C7FB8`, tengah `#F2F2F2` pada nilai 0, naik `#D7301F`. Provinsi tanpa data biarkan abu-abu, misalnya `#BDBDBD`.
-- Jika Shape map tidak ada di daftar visual, aktifkan di **Options → Preview features**.
+- Jika Shape map tidak ada di daftar visual, aktifkan di **Options → Preview features**, simpan laporan, lalu buka ulang Power BI.
 
 **Grafik tren**
 - Pastikan sumbu X bertipe **Continuous**.
+- Taruh kedua rumus di **Y-axis**, jangan di *Secondary y-axis*, supaya skalanya sama.
 - `Harga Lonjakan`: hilangkan garisnya, tampilkan **Markers** merah `#D7301F`. Titiknya baru muncul setelah satu provinsi dipilih, misalnya dengan mengklik peta.
 - Garis sengaja melewati hari saat kurang dari separuh provinsi melapor.
 

@@ -1,6 +1,6 @@
 # Lisensi peta
 
-`peta_provinsi.topojson` berasal dari [geoBoundaries](https://www.geoboundaries.org) (IDN-ADM1-65028918, tahun 2017), yang memakai data © kontributor [OpenStreetMap](https://www.openstreetmap.org/copyright).
+`peta_provinsi.json` berasal dari [geoBoundaries](https://www.geoboundaries.org) (IDN-ADM1-65028918, tahun 2017), yang memakai data © kontributor [OpenStreetMap](https://www.openstreetmap.org/copyright).
 
 Lisensi: [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/). File turunan ini tetap memakai lisensi yang sama.
 

@@ -44,7 +44,7 @@ Langkah bertanda **👤** harus dilakukan pemilik project, bukan agen.
 | `sql/schema.sql`, `sql/spikes.sql`, `sql/views.sql` | Tabel, aturan lonjakan, view |
 | `data/seed/provinces.csv`, `data/seed/commodities.csv` | Referensi, termasuk wilayah dan satuan yang dikoreksi |
 | `scripts/run_daily.ps1`, `scripts/install_task.ps1` | Jadwal harian |
-| `powerbi/panduan.md`, `powerbi/peta_provinsi.topojson` | Bahan dashboard |
+| `powerbi/panduan.md`, `powerbi/peta_provinsi.json` | Bahan dashboard |
 
 ---
 
@@ -296,7 +296,7 @@ FROM flagged f LEFT JOIN events e USING (date, province_id);
 
 ### Task 8: Dashboard Power BI
 
-**Files:** Create `powerbi/panduan.md`, `powerbi/peta_provinsi.topojson`, `powerbi/pangan.pbit`, `docs/images/*.png`
+**Files:** Create `powerbi/panduan.md`, `powerbi/peta_provinsi.json`, `powerbi/pangan.pbit`, `docs/images/*.png`
 
 - [ ] **Step 1:** Siapkan peta 34 provinsi. Syarat: ada Kalimantan Utara, lisensinya mengizinkan penyebaran ulang, dan nama provinsinya disamakan dengan `dim_province.name`. Periksa dengan skrip: 34 nama, 0 selisih. Jika tidak ada yang berlisensi jelas, ganti peta dengan diagram batang per provinsi dan catat alasannya.
 - [ ] **Step 2:** Tulis `powerbi/panduan.md`, langkah demi langkah:
